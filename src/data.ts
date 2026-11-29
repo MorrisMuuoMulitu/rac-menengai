@@ -109,7 +109,7 @@ export interface Leader {
   /**
    * Officer portrait stem. Images live at `/images/leadership/<stem>-320.webp`
    * and `-640.webp`, cropped from the leadership cards the club supplied on
-   * 12 October 2026 (see docs/BRANDING_VERIFICATION.md).
+   * 12 October 2026 and later club-supplied director portraits.
    */
   photo?: string;
   group?: "executive" | "officers" | "service";
@@ -426,6 +426,7 @@ export const DISTRICT = {
   ],
   links: [
     { label: "District 9215 website", href: "https://rotary9215.org/" },
+    { label: "My Rotary member portal", href: "https://my.rotary.org/" },
     {
       label: "Club directory — find a Rotary club",
       href: "https://portal.clubrunner.ca/50421/clubdirectory",
@@ -1032,7 +1033,7 @@ export const LEADERS: Leader[] = [
   },
   {
     name: "Allan Leyian",
-    portfolio: "International Service & Professional Leadership Development",
+    portfolio: "International Service",
     slug: "allan-leyian",
     initials: "AL",
     photo: "/images/leadership/allan-leyian",
@@ -1072,6 +1073,26 @@ export const LEADERS: Leader[] = [
     group: "service",
     kind: "board",
     bio: "A young leader, creative strategist and community advocate, Jessica steps into the role of New Generation Director. With a strong background in stakeholder engagement, event coordination, branding and youth empowerment, she is driven by creating opportunities that inspire growth and positive community impact. Outside her professional pursuits she is an avid reader, adventure enthusiast and lover of food, music, hiking and biking.",
+  },
+  {
+    name: "Eliah Kinyanjui",
+    portfolio: "Professional Leadership & Development",
+    slug: "eliah-kinyanjui",
+    initials: "EK",
+    photo: "/images/leadership/eliah-kinyanjui",
+    group: "service",
+    kind: "board",
+    bio: "Eliah Kinyanjui serves as the club’s Professional Leadership and Development Director for the 2026/27 Rotary year, supporting members to grow in confidence, capability and service.",
+  },
+  {
+    name: "Hannah Maina",
+    portfolio: "Diversity, Equity & Inclusion (DEI)",
+    slug: "hannah-maina",
+    initials: "HM",
+    photo: "/images/leadership/hannah-maina",
+    group: "service",
+    kind: "board",
+    bio: "Hannah Maina serves as the club’s Diversity, Equity and Inclusion Director for the 2026/27 Rotary year, helping the club build a welcoming space where every member can participate fully.",
   },
   {
     name: "John Ngugi Kamau",

@@ -225,6 +225,13 @@ export function Footer() {
           </div>
           <Link to="/about/district-9215">Rotary District 9215</Link>
           <Link to="/rotary">Rotary worldwide</Link>
+          <a
+            href="https://my.rotary.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            My Rotary
+          </a>
         </div>
       </div>
       <div className="footer-bottom">

@@ -2,10 +2,9 @@
  * Leadership — the club's official board, supplied by the club, plus the
  * presidents who built the club.
  *
- * Everything on this page comes from the leadership cards the club issued on
- * 12 October 2026 (names, titles, portraits and biographies), so there is no
- * roster guessing here: the only entry still withheld is the unconfirmed
- * 2025/26 DEI role, which stays in the data as a record.
+ * The core board comes from the leadership cards the club issued on
+ * 12 October 2026. Eliah Kinyanjui and Hannah Maina were added from the
+ * directors confirmed by the club on 29 November 2026, with supplied portraits.
  */
 import { ArrowRight, Mail } from "lucide-react";
 import { CLUB, LEADERS, PAGE_INTROS, PRESIDENTIAL_LINE } from "../data";
@@ -32,8 +31,8 @@ export default function LeadershipPage() {
             <span className="eyebrow">2026–2027 Rotary year</span>
             <h2 className="sec-title">The board, in full</h2>
             <p className="section-lead">
-              Twelve officers, one club. Every portfolio below is held by a
-              member you can meet at a Thursday fellowship.
+              Every portfolio below is held by a member you can meet at a
+              Thursday fellowship.
             </p>
           </div>
 
@@ -104,7 +103,7 @@ export default function LeadershipPage() {
 
           <p className="board-source">
             Current roles and the presidential line were confirmed by the club
-            on 27 November 2026. Portraits use the club-supplied leadership
+            on 29 November 2026. Portraits use the club-supplied leadership
             photographs. Eric Shamwama currently uses initials because no
             matching photograph was included in the supplied files.
           </p>

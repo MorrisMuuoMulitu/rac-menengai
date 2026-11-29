@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { PUBLIC_EVENTS, PUBLIC_ACCOUNTS } from "../content";
-import { MEMBERSHIP, PARTNERS, contactConfig } from "../data";
+import { DISTRICT, LEADERS, MEMBERSHIP, PARTNERS, contactConfig } from "../data";
 describe("public content boundaries", () => {
   it("requires approval for event publication", () => {
     expect(
@@ -24,6 +24,28 @@ describe("public content boundaries", () => {
       "+254 718 220049",
       "+254 710 733421",
     ]);
+  });
+  it("publishes My Rotary and the confirmed service directors", () => {
+    expect(DISTRICT.links).toContainEqual({
+      label: "My Rotary member portal",
+      href: "https://my.rotary.org/",
+    });
+    expect(LEADERS).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: "Eliah Kinyanjui",
+          portfolio: "Professional Leadership & Development",
+          photo: "/images/leadership/eliah-kinyanjui",
+          group: "service",
+        }),
+        expect.objectContaining({
+          name: "Hannah Maina",
+          portfolio: "Diversity, Equity & Inclusion (DEI)",
+          photo: "/images/leadership/hannah-maina",
+          group: "service",
+        }),
+      ]),
+    );
   });
   it("publishes the medical outreach as completed with its supplied measures", () => {
     const medicalCamp = PUBLIC_EVENTS.find(
