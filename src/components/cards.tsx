@@ -214,11 +214,17 @@ export function LeaderCard({
         leader.term ? ` · ${leader.term}` : ""
       }`
     : leader.portfolio;
+  const firstName = leader.name.split(" ")[0];
+  const whatsappHref = leader.whatsapp
+    ? `https://wa.me/${leader.whatsapp.replace(/[^\d]/g, "")}?text=${encodeURIComponent(
+        `Hello ${firstName}, I would like to learn more about joining the Rotaract Club of Menengai.`,
+      )}`
+    : null;
   const inner = (
     <Reveal
       delay={delay}
       id={leader.slug}
-      className={`leader-card${leader.photo ? " leader-card--photo" : ""}`}
+      className={`leader-card${leader.photo ? " leader-card--photo" : ""}${whatsappHref ? " leader-card--contact" : ""}`}
       as="article"
     >
       {leader.photo ? (
@@ -246,6 +252,17 @@ export function LeaderCard({
       <span className="leader-role">{roleLine}</span>
       <h3>{leader.name}</h3>
       <p>{leader.bio}</p>
+      {whatsappHref ? (
+        <a
+          className="btn btn-secondary btn-sm leader-whatsapp"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageCircle size={17} aria-hidden="true" />
+          Message {firstName} on WhatsApp
+        </a>
+      ) : null}
     </Reveal>
   );
   return linkTo ? (

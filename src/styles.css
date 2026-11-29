@@ -1090,6 +1090,15 @@ body.nav-open .mobile-nav {
 .leader-card--photo p {
   margin-bottom: 1.8rem;
 }
+.leader-card--contact p {
+  margin-bottom: 1.15rem;
+}
+.leader-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 1.5rem 1.8rem;
+}
 
 /* President: the page's one large, quiet statement */
 .president-feature {

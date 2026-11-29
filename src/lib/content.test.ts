@@ -24,6 +24,7 @@ describe("public content boundaries", () => {
       "+254 718 220049",
       "+254 710 733421",
     ]);
+    expect(contactConfig.whatsapp).toBe("+254 705 329 860");
   });
   it("publishes My Rotary and the confirmed service directors", () => {
     expect(DISTRICT.links).toContainEqual({
@@ -43,6 +44,13 @@ describe("public content boundaries", () => {
           portfolio: "Diversity, Equity & Inclusion (DEI)",
           photo: "/images/leadership/hannah-maina",
           group: "service",
+        }),
+        expect.objectContaining({
+          name: "Morris Mulitu",
+          portfolio: "Membership",
+          photo: "/images/leadership/morris-mulitu",
+          whatsapp: "+254705329860",
+          group: "officers",
         }),
       ]),
     );

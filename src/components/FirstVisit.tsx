@@ -1,7 +1,13 @@
-import { ArrowRight, Clock, MapPin } from "lucide-react";
+import { ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
 import { ButtonLink } from "./ui";
-import { CLUB } from "../data";
+import { CLUB, contactConfig, isContactConfirmed } from "../data";
 export function FirstVisit() {
+  const whatsapp = isContactConfirmed(contactConfig.whatsapp)
+    ? `https://wa.me/${contactConfig.whatsapp.replace(/[^\d]/g, "")}?text=${encodeURIComponent(
+        "Hello Morris, I would like to learn more about joining the Rotaract Club of Menengai.",
+      )}`
+    : null;
+
   return (
     <section
       className="section first-visit"
@@ -41,13 +47,26 @@ export function FirstVisit() {
               </p>
             </li>
           </ol>
-          <ButtonLink
-            to="/contact?interest=join-club"
-            variant="primary"
-            size="md"
-          >
-            Tell us you’re coming <ArrowRight aria-hidden="true" />
-          </ButtonLink>
+          <div className="first-visit-actions">
+            <ButtonLink
+              to="/contact?interest=join-club"
+              variant="primary"
+              size="md"
+            >
+              Tell us you’re coming <ArrowRight aria-hidden="true" />
+            </ButtonLink>
+            {whatsapp ? (
+              <a
+                className="btn btn-secondary btn-md"
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                Message Morris on WhatsApp
+              </a>
+            ) : null}
+          </div>
         </div>
         <aside className="first-visit-note" aria-label="Fellowship details">
           <span className="first-visit-day">Thursday</span>

@@ -461,6 +461,12 @@
   margin-top: 1rem;
   max-width: 48ch;
 }
+.first-visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
 .first-visit-steps {
   list-style: none;
   counter-reset: visit;
@@ -640,6 +646,10 @@
   }
   .learn-hero-actions .btn {
     justify-content: center;
+  }
+  .first-visit-actions .btn {
+    justify-content: center;
+    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

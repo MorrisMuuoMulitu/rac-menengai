@@ -3,8 +3,9 @@
  * presidents who built the club.
  *
  * The core board comes from the leadership cards the club issued on
- * 12 October 2026. Eliah Kinyanjui and Hannah Maina were added from the
- * directors confirmed by the club on 29 November 2026, with supplied portraits.
+ * 12 October 2026. Eliah Kinyanjui, Hannah Maina and Morris Mulitu were added
+ * from the directors confirmed by the club on 29 November 2026, with supplied
+ * portraits.
  */
 import { ArrowRight, Mail } from "lucide-react";
 import { CLUB, LEADERS, PAGE_INTROS, PRESIDENTIAL_LINE } from "../data";

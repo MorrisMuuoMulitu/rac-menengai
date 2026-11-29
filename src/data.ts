@@ -102,6 +102,8 @@ export interface Leader {
   /** Formal leadership abbreviation used by Rotary clubs. */
   abbreviation?: "CP" | "PP" | "IPP" | "PN" | "PE";
   term?: string;
+  /** Direct WhatsApp number for member-facing roles. */
+  whatsapp?: string;
   bio: string;
   /** Anchor id and photo stem, e.g. "issa-telot". */
   slug: string;
@@ -993,13 +995,24 @@ export const LEADERS: Leader[] = [
   },
   {
     name: "Sally Kimani",
-    portfolio: "Secretary & Membership",
+    portfolio: "Secretary",
     slug: "sally-kimani",
     initials: "SK",
     photo: "/images/leadership/sally-kimani",
     group: "officers",
     kind: "board",
     bio: "Sally’s classification is hair and beauty, and she is known across the club for her love of laughter and her bright smile. Within Rotaract she has served as both Secretary and Club Service Director in different years, bringing energy, creativity and dedication to every role — and a calming sense of humour to the room.",
+  },
+  {
+    name: "Morris Mulitu",
+    portfolio: "Membership",
+    slug: "morris-mulitu",
+    initials: "MM",
+    photo: "/images/leadership/morris-mulitu",
+    whatsapp: "+254705329860",
+    group: "officers",
+    kind: "board",
+    bio: "Morris Mulitu serves as the club’s Membership Director for the 2026/27 Rotary year. He helps prospective members learn about the club, visit a fellowship and take the next step toward joining.",
   },
   {
     name: "Justin Mwaura",
@@ -1501,7 +1514,7 @@ export const PAGE_INTROS: Record<string, PageIntro> = {
 /* ============================= Contact ============================= */
 export const CONTACT = {
   formNote:
-    "We are a volunteer-run club. Fill this in and one of our officers will reach out — or message us on Facebook or Instagram for the fastest reply.",
+    "We are a volunteer-run club. Fill this in and one of our officers will reach out, or message Membership Director Morris Mulitu on WhatsApp for the fastest reply.",
   interests: [
     "Join the club",
     "Partner on a project",
@@ -1518,7 +1531,7 @@ export const CONTACT = {
 export const contactConfig = {
   email: "menengairc@gmail.com",
   phones: ["+254 718 220049", "+254 710 733421"],
-  whatsapp: "CONFIRM_OFFICIAL_WHATSAPP",
+  whatsapp: "+254 705 329 860",
 } as const;
 
 /** True once a contact channel has been confirmed by the club. */
