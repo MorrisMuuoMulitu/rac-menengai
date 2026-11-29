@@ -1010,7 +1010,7 @@ export const LEADERS: Leader[] = [
     initials: "MM",
     photo: "/images/leadership/morris-mulitu",
     whatsapp: "+254705329860",
-    group: "officers",
+    group: "service",
     kind: "board",
     bio: "Morris Mulitu serves as the club’s Membership Director for the 2026/27 Rotary year. He helps prospective members learn about the club, visit a fellowship and take the next step toward joining.",
   },

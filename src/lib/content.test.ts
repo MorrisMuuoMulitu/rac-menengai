@@ -50,7 +50,7 @@ describe("public content boundaries", () => {
           portfolio: "Membership",
           photo: "/images/leadership/morris-mulitu",
           whatsapp: "+254705329860",
-          group: "officers",
+          group: "service",
         }),
       ]),
     );
