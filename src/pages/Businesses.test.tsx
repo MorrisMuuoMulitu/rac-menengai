@@ -134,6 +134,51 @@ describe("public business directory", () => {
     expect(screen.getByText("Video 2 of 2")).toBeTruthy();
   });
 
+  it("opens photos in a full-screen viewer with keyboard navigation", () => {
+    renderView([
+      {
+        ...listings[0],
+        media: [
+          {
+            kind: "image",
+            url: "https://store.public.blob.vercel-storage.com/business-media/user_1/shop.jpg",
+            pathname: "business-media/user_1/shop.jpg",
+            contentType: "image/jpeg",
+            alt: "The studio entrance",
+          },
+          {
+            kind: "video",
+            url: "https://store.public.blob.vercel-storage.com/business-media/user_1/showreel.mp4",
+            pathname: "business-media/user_1/showreel.mp4",
+            contentType: "video/mp4",
+          },
+        ],
+      },
+    ]);
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Open The studio entrance full screen",
+      }),
+    );
+    const dialog = screen.getByRole("dialog", {
+      name: "Menengai Studio media viewer",
+    });
+    expect(within(dialog).getByAltText("The studio entrance")).toBeTruthy();
+
+    fireEvent.keyDown(document, { key: "ArrowRight" });
+    expect(
+      within(dialog).getByLabelText("Menengai Studio video 2"),
+    ).toBeTruthy();
+
+    fireEvent.click(
+      within(dialog).getByRole("button", {
+        name: "Close full-screen media",
+      }),
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("keeps long business copy behind an optional full listing panel", () => {
     renderView([
       {
