@@ -86,6 +86,7 @@ describe("Content-Security-Policy", () => {
     expect(directive("media-src")).toContain(
       "https://*.public.blob.vercel-storage.com",
     );
+    expect(directive("media-src")).toContain("data:");
     expect(directive("connect-src")).toContain(
       "https://blob.vercel-storage.com",
     );
