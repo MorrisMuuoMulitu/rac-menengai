@@ -77,6 +77,7 @@ export default function BusinessMediaGallery({
             <img
               src={active.url}
               alt={label}
+              decoding="async"
               loading={activeIndex === 0 ? "eager" : "lazy"}
             />
             <span>
@@ -116,7 +117,7 @@ export default function BusinessMediaGallery({
               onClick={() => setActiveIndex(index)}
             >
               {item.kind === "image" ? (
-                <img src={item.url} alt="" loading="lazy" />
+                <img src={item.url} alt="" decoding="async" loading="lazy" />
               ) : (
                 <span className="business-media-video-thumb" aria-hidden="true">
                   <Play size={17} />
@@ -169,7 +170,7 @@ export default function BusinessMediaGallery({
                   </button>
                 ) : null}
                 {active.kind === "image" ? (
-                  <img src={active.url} alt={label} />
+                  <img src={active.url} alt={label} decoding="async" />
                 ) : (
                   <video controls playsInline aria-label={label}>
                     <source src={active.url} type={active.contentType} />

@@ -140,96 +140,98 @@ export function BusinessesView({
                     businessName={listing.businessName}
                   />
                 ) : null}
-                <header>
-                  <span
-                    className="member-directory-monogram"
-                    aria-hidden="true"
-                  >
-                    {monogram(listing.businessName)}
-                  </span>
-                  <div>
-                    <p>{listing.category}</p>
-                    <h2>{listing.businessName}</h2>
-                  </div>
-                </header>
-                <p className="member-directory-tagline">{listing.tagline}</p>
-                <p className="member-directory-description">
-                  {listing.description}
-                </p>
-                <ul
-                  className="member-directory-services"
-                  aria-label="Services offered"
-                >
-                  {compactServices.map((service) => (
-                    <li key={service}>{service}</li>
-                  ))}
-                  {services.length > compactServices.length ? (
-                    <li>+{services.length - compactServices.length} more</li>
-                  ) : null}
-                </ul>
-                <div className="member-directory-meta">
-                  <span>
-                    <MapPin size={14} aria-hidden="true" /> {listing.location}
-                  </span>
-                  {listing.media.length ? (
-                    <span>
-                      <Images size={14} aria-hidden="true" />{" "}
-                      {listing.media.length}{" "}
-                      {listing.media.length === 1 ? "visual" : "visuals"}
+                <div className="member-directory-card-body">
+                  <header>
+                    <span
+                      className="member-directory-monogram"
+                      aria-hidden="true"
+                    >
+                      {monogram(listing.businessName)}
                     </span>
-                  ) : null}
-                </div>
-                {listing.description.length > 180 ||
-                services.length > compactServices.length ? (
-                  <details className="member-directory-more">
-                    <summary>Read full listing</summary>
                     <div>
-                      <p>{listing.description}</p>
-                      {services.length ? (
-                        <p>
-                          <strong>Services:</strong> {services.join(", ")}
-                        </p>
-                      ) : null}
+                      <p>{listing.category}</p>
+                      <h2>{listing.businessName}</h2>
                     </div>
-                  </details>
-                ) : null}
-                <div className="member-directory-contact">
-                  {listing.website ? (
-                    <a
-                      href={listing.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${listing.businessName} website`}
-                    >
-                      <Globe2 size={16} aria-hidden="true" /> Website
-                    </a>
+                  </header>
+                  <p className="member-directory-tagline">{listing.tagline}</p>
+                  <p className="member-directory-description">
+                    {listing.description}
+                  </p>
+                  <ul
+                    className="member-directory-services"
+                    aria-label="Services offered"
+                  >
+                    {compactServices.map((service) => (
+                      <li key={service}>{service}</li>
+                    ))}
+                    {services.length > compactServices.length ? (
+                      <li>+{services.length - compactServices.length} more</li>
+                    ) : null}
+                  </ul>
+                  <div className="member-directory-meta">
+                    <span>
+                      <MapPin size={14} aria-hidden="true" /> {listing.location}
+                    </span>
+                    {listing.media.length ? (
+                      <span>
+                        <Images size={14} aria-hidden="true" />{" "}
+                        {listing.media.length}{" "}
+                        {listing.media.length === 1 ? "visual" : "visuals"}
+                      </span>
+                    ) : null}
+                  </div>
+                  {listing.description.length > 180 ||
+                  services.length > compactServices.length ? (
+                    <details className="member-directory-more">
+                      <summary>Read full listing</summary>
+                      <div>
+                        <p>{listing.description}</p>
+                        {services.length ? (
+                          <p>
+                            <strong>Services:</strong> {services.join(", ")}
+                          </p>
+                        ) : null}
+                      </div>
+                    </details>
                   ) : null}
-                  {listing.email ? (
-                    <a
-                      href={`mailto:${listing.email}`}
-                      aria-label={`Email ${listing.businessName}`}
-                    >
-                      <Mail size={16} aria-hidden="true" /> Email
-                    </a>
-                  ) : null}
-                  {listing.phone ? (
-                    <a
-                      href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}
-                      aria-label={`Call ${listing.businessName}`}
-                    >
-                      <Phone size={16} aria-hidden="true" /> Call
-                    </a>
-                  ) : null}
-                  {listing.whatsapp ? (
-                    <a
-                      href={`https://wa.me/${listing.whatsapp.replace(/\D/g, "")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Message ${listing.businessName} on WhatsApp`}
-                    >
-                      <MessageCircle size={16} aria-hidden="true" /> WhatsApp
-                    </a>
-                  ) : null}
+                  <div className="member-directory-contact">
+                    {listing.website ? (
+                      <a
+                        href={listing.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${listing.businessName} website`}
+                      >
+                        <Globe2 size={16} aria-hidden="true" /> Website
+                      </a>
+                    ) : null}
+                    {listing.email ? (
+                      <a
+                        href={`mailto:${listing.email}`}
+                        aria-label={`Email ${listing.businessName}`}
+                      >
+                        <Mail size={16} aria-hidden="true" /> Email
+                      </a>
+                    ) : null}
+                    {listing.phone ? (
+                      <a
+                        href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}
+                        aria-label={`Call ${listing.businessName}`}
+                      >
+                        <Phone size={16} aria-hidden="true" /> Call
+                      </a>
+                    ) : null}
+                    {listing.whatsapp ? (
+                      <a
+                        href={`https://wa.me/${listing.whatsapp.replace(/\D/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Message ${listing.businessName} on WhatsApp`}
+                      >
+                        <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             );
