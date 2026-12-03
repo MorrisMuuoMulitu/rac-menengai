@@ -196,6 +196,10 @@
       "dest": "/events/book-club-camping-affair-2026/index.html"
     },
     {
+      "src": "^/events/district-9215-foundation-dinner-2026/?$",
+      "dest": "/events/district-9215-foundation-dinner-2026/index.html"
+    },
+    {
       "src": "^/events/medical-camp-2026/?$",
       "dest": "/events/medical-camp-2026/index.html"
     },

@@ -87,4 +87,17 @@ describe("public content boundaries", () => {
       ).toBeTruthy();
     }
   });
+  it("publishes the District 9215 Foundation Dinner with its supplied photographs", () => {
+    const dinner = PUBLIC_EVENTS.find(
+      (event) => event.slug === "district-9215-foundation-dinner-2026",
+    );
+    expect(dinner?.status).toBe("completed");
+    expect(dinner?.date).toBe("2026-11-21");
+    expect(dinner?.location).toBe("Trademark Hotel, Nairobi, Kenya");
+    expect(dinner?.images).toHaveLength(9);
+    expect(dinner?.story?.join(" ")).toContain(
+      "pinned by the District Governor for being a sustainable member",
+    );
+    expect(dinner?.sourceUrl).toBe("https://rotary9215.org/page/trf-dinner-2026");
+  });
 });

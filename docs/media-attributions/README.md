@@ -87,6 +87,12 @@ rasterised at 300 dpi, the white page margins were trimmed, and all three were n
 They appear in the site-wide partner wall at `/partnerships#partners`; the event page links there
 instead of repeating the partner gallery.
 
+District 9215 Foundation Dinner photographs: seventeen club-supplied WhatsApp images were received
+on 3 December 2026. Nine distinct frames were selected for the event gallery, including the stage
+group, President Wanjiku Nguru's pinning and the club's table and arrival photographs. Each is
+published uncropped as WebP at a maximum 1280 px long edge with a 560 px thumbnail. The originals
+remain in the two supplied folders under Downloads. No photographer credit was supplied.
+
 ### Naming convention
 
 Event photographs are named `<event>-<year>-<subject>.webp` with a `-560` thumbnail suffix, e.g.
