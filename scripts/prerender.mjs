@@ -16,7 +16,7 @@ const NOINDEX = new Set([
   "/membership/learners",
   "/membership/enquiries",
   "/businesses/manage",
-  "/businesses/review",
+  "/membership/businesses",
   "/businesses/sign-in",
   "/businesses/register",
   "/businesses/sso-callback",

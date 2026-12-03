@@ -117,9 +117,9 @@ The page holds at most three listings per user. Business contact details remain 
 
 ## Admin Experience
 
-Route: `/businesses/review`
+Route: `/membership/businesses`
 
-Only verified admins from the existing reviewer allowlist can open this page. It shows pending and recently reviewed listings with owner identity, submitted details, timestamps and review controls.
+The review page uses the academy’s Club desk shell and the same verified reviewer credentials as applications and learners. It shows pending and recently reviewed listings with owner identity, submitted details, timestamps and review controls.
 
 Review actions:
 
@@ -164,4 +164,4 @@ The row is keyed by UUID and scoped by `club_id` and `user_id`. Status transitio
 
 ## Rollout
 
-The business directory is a standalone entity. It does not use academy navigation, academy dashboard routes or membership pages. The feature stays on `codex/member-business-directory` until reviewed and is not merged to `main` or deployed to production as part of this branch.
+Business listings remain a separate data entity and the owner portal remains separate. Admin review is deliberately integrated into the academy’s Club desk so one reviewer login manages applications, learners and business approvals. The feature stays on `codex/member-business-directory` until reviewed and is not merged to `main` or deployed to production as part of this branch.

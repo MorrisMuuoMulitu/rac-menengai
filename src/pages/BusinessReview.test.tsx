@@ -122,5 +122,10 @@ describe("business review queue", () => {
     expect(
       await screen.findByText("We could not load the business review queue."),
     ).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", { name: "Back to the academy" })
+        .getAttribute("href"),
+    ).toBe("/membership/academy");
   });
 });

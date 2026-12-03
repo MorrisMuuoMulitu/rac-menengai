@@ -247,13 +247,13 @@ git commit -m "feat: add member business dashboard"
 - Create: `src/pages/BusinessReview.tsx`
 - Create: `src/pages/BusinessReview.test.tsx`
 - Modify: `src/App.tsx`
-- Modify: `src/businesses/BusinessPortalLayout.tsx`
+- Modify: `src/pages/Academy.tsx`
 - Modify: `vercel.json`
 
 **Interfaces:**
 
 - Consumes: `loadBusinessReviewQueue`, `reviewBusinessListing`
-- Produces: `/businesses/review`
+- Produces: `/membership/businesses`
 
 - [ ] **Step 1: Write failing tests for approve, request changes and reject**
 
@@ -276,7 +276,7 @@ it("requires an explanation before requesting changes", async () => {
 - [ ] **Step 6: Commit**
 
 ```bash
-git add src/pages/BusinessReview.tsx src/pages/BusinessReview.test.tsx src/App.tsx src/businesses/BusinessPortalLayout.tsx vercel.json
+git add src/pages/BusinessReview.tsx src/pages/BusinessReview.test.tsx src/App.tsx src/pages/Academy.tsx vercel.json
 git commit -m "feat: add business approval queue"
 ```
 
@@ -301,9 +301,7 @@ git commit -m "feat: add business approval queue"
 ```tsx
 it("keeps the directory empty when no listing is published", async () => {
   renderBusinesses({ listings: [] });
-  expect(
-    await screen.findByText(/no approved businesses yet/i),
-  ).toBeVisible();
+  expect(await screen.findByText(/no approved businesses yet/i)).toBeVisible();
 });
 ```
 

@@ -232,9 +232,8 @@ export default function BusinessReviewPage() {
       />
       <section className="section academy-queue">
         <div className="container">
-          <Link className="academy-back" to="/businesses">
-            <ArrowLeft size={15} aria-hidden="true" /> Back to the business
-            directory
+          <Link className="academy-back" to="/membership/academy">
+            <ArrowLeft size={15} aria-hidden="true" /> Back to the academy
           </Link>
           <h1 className="academy-h1">
             <Store size={26} aria-hidden="true" /> Business listing review
@@ -255,7 +254,7 @@ export default function BusinessReviewPage() {
               <ShieldAlert size={18} aria-hidden="true" />
               <span>
                 Sign in with an approved club email to review listings.{" "}
-                <Link to="/businesses/sign-in">Sign in</Link>
+                <Link to="/membership/sign-in">Sign in</Link>
               </span>
             </div>
           ) : null}

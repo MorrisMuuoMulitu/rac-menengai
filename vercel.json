@@ -148,8 +148,13 @@
       "dest": "/businesses/index.html"
     },
     {
-      "src": "^/businesses/review/?$",
+      "src": "^/membership/businesses/?$",
       "dest": "/businesses/index.html"
+    },
+    {
+      "src": "^/businesses/review/?$",
+      "dest": "/membership/businesses",
+      "status": 308
     },
     {
       "src": "^/businesses/sign-in/?$",

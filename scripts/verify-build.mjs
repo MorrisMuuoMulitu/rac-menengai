@@ -27,7 +27,7 @@ for (const privatePath of [
   "/membership/learners",
   "/membership/queue",
   "/businesses/manage",
-  "/businesses/review",
+  "/membership/businesses",
   "/businesses/sign-in",
   "/businesses/register",
   "/businesses/sso-callback",

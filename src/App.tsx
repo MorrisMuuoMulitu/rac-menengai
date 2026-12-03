@@ -2,7 +2,7 @@
  * App — layout + route table. One primary CTA label everywhere:
  * "Attend a fellowship".
  */
-import { Routes, Route, useLocation, Link } from "react-router-dom";
+import { Routes, Route, useLocation, Link, Navigate } from "react-router-dom";
 import { Suspense, lazy, type ComponentType } from "react";
 import {
   AnnouncementBar,
@@ -83,7 +83,7 @@ export default function App() {
    * them two stacked headers and the full marketing footer.
    */
   const learning =
-    /^\/membership\/(academy|queue|learners|enquiries)(\/|$)/.test(
+    /^\/membership\/(academy|queue|learners|enquiries|businesses)(\/|$)/.test(
       useLocation().pathname,
     );
   const businessPortal =
@@ -133,14 +133,21 @@ export default function App() {
               element={<LearnerProgressPage />}
             />
             <Route path="/membership/enquiries" element={<EnquiriesPage />} />
+            <Route
+              path="/membership/businesses"
+              element={<BusinessReviewPage />}
+            />
           </Route>
           <Route element={<BusinessPortalLayout />}>
             <Route
               path="/businesses/manage"
               element={<MemberBusinessesPage />}
             />
-            <Route path="/businesses/review" element={<BusinessReviewPage />} />
           </Route>
+          <Route
+            path="/businesses/review"
+            element={<Navigate to="/membership/businesses" replace />}
+          />
           <Route
             path="/businesses/sign-in"
             element={
