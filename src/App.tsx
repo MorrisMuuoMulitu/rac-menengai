@@ -36,6 +36,7 @@ import EnquiriesPage from "./pages/Enquiries";
 import AcademySearchPage from "./pages/AcademySearch";
 import AuthRouteBoundary from "./academy/AuthRouteBoundary";
 import MemberBusinessesPage from "./pages/MemberBusinesses";
+import BusinessReviewPage from "./pages/BusinessReview";
 
 const AUTH_CHUNK_TIMEOUT = 10_000;
 function lazyAuth<T extends { default: ComponentType }>(
@@ -128,6 +129,10 @@ export default function App() {
             <Route
               path="/membership/businesses"
               element={<MemberBusinessesPage />}
+            />
+            <Route
+              path="/membership/businesses/review"
+              element={<BusinessReviewPage />}
             />
           </Route>
           {/* Its own chunk, so Clerk is fetched only when someone signs in. */}

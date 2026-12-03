@@ -144,6 +144,10 @@
       "dest": "/membership/businesses/index.html"
     },
     {
+      "src": "^/membership/businesses/review/?$",
+      "dest": "/membership/businesses/index.html"
+    },
+    {
       "src": "^/contact/?$",
       "dest": "/contact/index.html"
     },
