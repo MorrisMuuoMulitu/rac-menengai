@@ -35,10 +35,12 @@
 ### Task 1: Shared business contract and validation
 
 **Files:**
+
 - Create: `shared/member-businesses.ts`
 - Create: `shared/member-businesses.test.ts`
 
 **Interfaces:**
+
 - Produces: `BUSINESS_CATEGORIES`
 - Produces: `BusinessStatus = "pending" | "published" | "changes_requested" | "rejected"`
 - Produces: `BusinessListingInput`
@@ -51,13 +53,25 @@
 
 ```ts
 it("requires at least one valid public contact", () => {
-  expect(validateBusinessListing({ ...valid, website: "", email: "", phone: "", whatsapp: "" }))
-    .toMatchObject({ contact: expect.any(String) });
+  expect(
+    validateBusinessListing({
+      ...valid,
+      website: "",
+      email: "",
+      phone: "",
+      whatsapp: "",
+    }),
+  ).toMatchObject({ contact: expect.any(String) });
 });
 
 it("rejects non-web website protocols and normalises WhatsApp digits", () => {
-  expect(validateBusinessListing({ ...valid, website: "javascript:alert(1)" }).website).toBeTruthy();
-  expect(normaliseBusinessInput({ ...valid, whatsapp: "+254 705 329 860" }).whatsapp).toBe("254705329860");
+  expect(
+    validateBusinessListing({ ...valid, website: "javascript:alert(1)" })
+      .website,
+  ).toBeTruthy();
+  expect(
+    normaliseBusinessInput({ ...valid, whatsapp: "+254 705 329 860" }).whatsapp,
+  ).toBe("254705329860");
 });
 ```
 
@@ -79,10 +93,12 @@ git commit -m "feat: add business listing validation"
 ### Task 2: Postgres repository and approval model
 
 **Files:**
+
 - Create: `server/business-db.ts`
 - Create: `server/business-db.test.ts`
 
 **Interfaces:**
+
 - Consumes: types and normalisation from `shared/member-businesses.ts`
 - Produces: `BusinessRepository`
 - Produces: `createPostgresBusinessRepository(connectionString): BusinessRepository`
@@ -102,7 +118,10 @@ review(clubId: string, id: string, status: "published" | "changes_requested" | "
 
 ```ts
 it("never includes owner_id or review_note in a public row", () => {
-  const row = toPublicBusinessListing({ owner_id: "user_1", review_note: "private" });
+  const row = toPublicBusinessListing({
+    owner_id: "user_1",
+    review_note: "private",
+  });
   expect(row).not.toHaveProperty("ownerId");
   expect(row).not.toHaveProperty("reviewNote");
 });
@@ -132,12 +151,14 @@ git commit -m "feat: add moderated business repository"
 ### Task 3: Business API and authorisation
 
 **Files:**
+
 - Create: `server/businesses.ts`
 - Create: `server/businesses.test.ts`
 - Create: `api/businesses.ts`
 - Modify: `vercel.json`
 
 **Interfaces:**
+
 - Consumes: `createActorResolver`, `BusinessRepository`, shared validation
 - Produces: `createBusinessHandler(env, dependencies)`
 - Produces: `/api/businesses`
@@ -179,14 +200,16 @@ git commit -m "feat: add moderated business API"
 ### Task 4: Member listing dashboard
 
 **Files:**
+
 - Create: `src/lib/businesses.ts`
 - Create: `src/pages/MemberBusinesses.tsx`
 - Create: `src/pages/MemberBusinesses.test.tsx`
 - Modify: `src/App.tsx`
-- Modify: `src/academy/AcademyLayout.tsx`
+- Modify: `src/businesses/BusinessPortalLayout.tsx`
 - Modify: `vercel.json`
 
 **Interfaces:**
+
 - Consumes: `/api/businesses` contract
 - Produces: public client helpers `loadPublicBusinesses`, `loadMyBusinesses`, `saveBusinessListing`
 
@@ -206,29 +229,31 @@ it("warns that saving an edited listing returns it to admin review", async () =>
 
 - [ ] **Step 3: Implement typed client helpers and the signed-in member page**
 
-- [ ] **Step 4: Add `/membership/businesses` to the academy route shell and navigation**
+- [ ] **Step 4: Add `/businesses/manage` to the standalone business route shell**
 
 - [ ] **Step 5: Run UI tests and typecheck; expect PASS**
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add src/lib/businesses.ts src/pages/MemberBusinesses.tsx src/pages/MemberBusinesses.test.tsx src/App.tsx src/academy/AcademyLayout.tsx vercel.json
+git add src/lib/businesses.ts src/pages/MemberBusinesses.tsx src/pages/MemberBusinesses.test.tsx src/App.tsx src/businesses/BusinessPortalLayout.tsx vercel.json
 git commit -m "feat: add member business dashboard"
 ```
 
 ### Task 5: Admin approval queue
 
 **Files:**
+
 - Create: `src/pages/BusinessReview.tsx`
 - Create: `src/pages/BusinessReview.test.tsx`
 - Modify: `src/App.tsx`
-- Modify: `src/pages/Academy.tsx`
+- Modify: `src/businesses/BusinessPortalLayout.tsx`
 - Modify: `vercel.json`
 
 **Interfaces:**
+
 - Consumes: `loadBusinessReviewQueue`, `reviewBusinessListing`
-- Produces: `/membership/businesses/review`
+- Produces: `/businesses/review`
 
 - [ ] **Step 1: Write failing tests for approve, request changes and reject**
 
@@ -251,13 +276,14 @@ it("requires an explanation before requesting changes", async () => {
 - [ ] **Step 6: Commit**
 
 ```bash
-git add src/pages/BusinessReview.tsx src/pages/BusinessReview.test.tsx src/App.tsx src/pages/Academy.tsx vercel.json
+git add src/pages/BusinessReview.tsx src/pages/BusinessReview.test.tsx src/App.tsx src/businesses/BusinessPortalLayout.tsx vercel.json
 git commit -m "feat: add business approval queue"
 ```
 
 ### Task 6: Public directory and discovery
 
 **Files:**
+
 - Create: `src/pages/Businesses.tsx`
 - Create: `src/pages/Businesses.test.tsx`
 - Modify: `src/App.tsx`
@@ -266,6 +292,7 @@ git commit -m "feat: add business approval queue"
 - Modify: `vercel.json`
 
 **Interfaces:**
+
 - Consumes: `loadPublicBusinesses`
 - Produces: `/businesses`
 
@@ -274,7 +301,9 @@ git commit -m "feat: add business approval queue"
 ```tsx
 it("keeps the directory empty when no listing is published", async () => {
   renderBusinesses({ listings: [] });
-  expect(await screen.findByText(/no approved member businesses yet/i)).toBeVisible();
+  expect(
+    await screen.findByText(/no approved businesses yet/i),
+  ).toBeVisible();
 });
 ```
 
@@ -298,6 +327,7 @@ git commit -m "feat: add public member business directory"
 ### Task 7: Full verification and branch handoff
 
 **Files:**
+
 - Modify: `docs/media-attributions/README.md` only if new media is introduced
 - Modify: `docs/superpowers/specs/2026-12-03-member-business-directory-design.md` if implementation decisions changed
 

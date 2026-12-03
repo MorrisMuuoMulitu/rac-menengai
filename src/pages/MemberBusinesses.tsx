@@ -127,7 +127,7 @@ export function MemberBusinessesView({
       <section aria-labelledby="my-businesses-title">
         <div className="member-businesses-heading">
           <div>
-            <p className="academy-eyebrow">Member directory</p>
+            <p className="academy-eyebrow">Business directory</p>
             <h2 id="my-businesses-title">Your business listings</h2>
           </div>
           <button
@@ -406,16 +406,17 @@ export default function MemberBusinessesPage() {
     <>
       <PageMeta
         title="My business listings"
-        description="Manage business listings for the Rotaract Club of Menengai member directory."
+        description="Manage business listings for the Rotaract Club of Menengai business directory."
         robots="noindex"
       />
       <section className="section academy-queue">
         <div className="container">
-          <Link className="academy-back" to="/membership/academy">
-            <ArrowLeft size={15} aria-hidden="true" /> Back to the academy
+          <Link className="academy-back" to="/businesses">
+            <ArrowLeft size={15} aria-hidden="true" /> Back to the business
+            directory
           </Link>
           <h1 className="academy-h1">
-            <BriefcaseBusiness size={26} aria-hidden="true" /> Member businesses
+            <BriefcaseBusiness size={26} aria-hidden="true" /> Business listings
           </h1>
           <AccountChip tone="light" />
           {status === "loading" ? (
@@ -429,7 +430,7 @@ export default function MemberBusinessesPage() {
               <ShieldAlert size={18} aria-hidden="true" />
               <span>
                 Sign in to create or manage a business listing.{" "}
-                <Link to="/membership/sign-in">Sign in</Link>
+                <Link to="/businesses/sign-in">Sign in</Link>
               </span>
             </div>
           ) : null}

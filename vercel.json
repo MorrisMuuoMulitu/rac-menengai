@@ -144,12 +144,24 @@
       "dest": "/membership/enquiries/index.html"
     },
     {
-      "src": "^/membership/businesses/?$",
-      "dest": "/membership/businesses/index.html"
+      "src": "^/businesses/manage/?$",
+      "dest": "/businesses/index.html"
     },
     {
-      "src": "^/membership/businesses/review/?$",
-      "dest": "/membership/businesses/index.html"
+      "src": "^/businesses/review/?$",
+      "dest": "/businesses/index.html"
+    },
+    {
+      "src": "^/businesses/sign-in/?$",
+      "dest": "/businesses/index.html"
+    },
+    {
+      "src": "^/businesses/register/?$",
+      "dest": "/businesses/index.html"
+    },
+    {
+      "src": "^/businesses/sso-callback/?$",
+      "dest": "/businesses/index.html"
     },
     {
       "src": "^/contact/?$",

@@ -465,19 +465,19 @@ export default function HomePage() {
       <section className="section home-business-directory">
         <div className="container home-business-directory-grid">
           <div>
-            <p className="section-label">Member businesses</p>
+            <p className="section-label">Business directory</p>
             <h2>Put your work beside your service.</h2>
           </div>
           <div>
             <p>
-              Menengai members build businesses as well as projects. Browse the
-              approved member directory, or sign in to list a business you own.
+              Menengai community businesses stand on their own. Browse the
+              approved directory, or sign in to list a business you own.
             </p>
             <div className="home-business-directory-actions">
               <ButtonLink to="/businesses" variant="primary">
-                Browse member businesses
+                Browse businesses
               </ButtonLink>
-              <Link className="text-link" to="/membership/businesses">
+              <Link className="text-link" to="/businesses/manage">
                 List your business <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>

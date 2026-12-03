@@ -4860,7 +4860,51 @@ h3 {
   font-weight: 700;
 }
 
-/* ---------- Public member business directory ---------- */
+/* ---------- Public business directory ---------- */
+.business-portal {
+  min-height: 100vh;
+  background: var(--paper);
+}
+.business-portal-topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  min-height: 82px;
+  padding: 0.8rem max(1rem, calc((100vw - var(--content)) / 2));
+  border-bottom: 1px solid var(--line);
+  background: rgba(250, 249, 246, 0.96);
+}
+.business-portal-wordmark {
+  display: grid;
+  color: var(--ink-800);
+  line-height: 1.05;
+}
+.business-portal-wordmark strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+.business-portal-wordmark span {
+  color: var(--pink-700);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.business-portal-topbar nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.3rem;
+}
+.business-portal-topbar nav a,
+.business-portal-signin {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.business-portal-signin {
+  color: var(--pink-700);
+}
 .member-directory-section {
   background: #fff;
 }
@@ -5049,6 +5093,15 @@ h3 {
   margin-top: 1.3rem;
 }
 @media (max-width: 820px) {
+  .business-portal-topbar {
+    grid-template-columns: 1fr auto;
+  }
+  .business-portal-topbar nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    padding-bottom: 0.35rem;
+  }
   .business-directory-controls,
   .member-directory-grid,
   .home-business-directory-grid {

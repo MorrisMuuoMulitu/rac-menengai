@@ -62,10 +62,10 @@ export function BusinessesView({
       <div className="business-directory-controls">
         <label>
           <Search size={17} aria-hidden="true" />
-          <span className="sr-only">Search member businesses</span>
+          <span className="sr-only">Search businesses</span>
           <input
             type="search"
-            aria-label="Search member businesses"
+            aria-label="Search businesses"
             placeholder="Search a business or service"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -93,18 +93,18 @@ export function BusinessesView({
       ) : null}
       {loading ? (
         <p className="business-directory-status" role="status">
-          Loading approved member businesses…
+          Loading approved businesses…
         </p>
       ) : null}
       {!loading && !error && listings.length === 0 ? (
         <div className="business-directory-empty">
           <Store size={34} aria-hidden="true" />
-          <h2>No approved member businesses yet.</h2>
+          <h2>No approved businesses yet.</h2>
           <p>
             Member listings appear here after a club admin has reviewed and
             approved them.
           </p>
-          <ButtonLink to="/membership/businesses" variant="secondary">
+          <ButtonLink to="/businesses/manage" variant="secondary">
             List your business
           </ButtonLink>
         </div>
@@ -206,8 +206,7 @@ export default function BusinessesPage() {
         if (!cancelled) setListings(result.listings);
       })
       .catch(() => {
-        if (!cancelled)
-          setError("The member business directory could not be loaded.");
+        if (!cancelled) setError("The business directory could not be loaded.");
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -220,15 +219,15 @@ export default function BusinessesPage() {
   return (
     <>
       <PageMeta
-        title="Member businesses"
+        title="Businesses"
         description="Discover businesses owned or run by members of the Rotaract Club of Menengai."
       />
       <PageHero
-        eyebrow="Member directory"
+        eyebrow="Business directory"
         title="Work with people who serve beside us."
         lead="Discover businesses owned or run by Menengai members. Every listing is submitted by the business owner and approved by a club admin before it appears here."
       >
-        <ButtonLink to="/membership/businesses" variant="primary">
+        <ButtonLink to="/businesses/manage" variant="primary">
           List your business <ArrowUpRight size={18} aria-hidden="true" />
         </ButtonLink>
         <Link className="text-link" to="/contact">

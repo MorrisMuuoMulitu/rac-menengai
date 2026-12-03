@@ -227,20 +227,21 @@ export default function BusinessReviewPage() {
     <>
       <PageMeta
         title="Business listings review"
-        description="Review member business listings for the Rotaract Club of Menengai directory."
+        description="Review business listings for the Rotaract Club of Menengai directory."
         robots="noindex"
       />
       <section className="section academy-queue">
         <div className="container">
-          <Link className="academy-back" to="/membership/academy">
-            <ArrowLeft size={15} aria-hidden="true" /> Back to the academy
+          <Link className="academy-back" to="/businesses">
+            <ArrowLeft size={15} aria-hidden="true" /> Back to the business
+            directory
           </Link>
           <h1 className="academy-h1">
             <Store size={26} aria-hidden="true" /> Business listing review
           </h1>
           <AccountChip tone="light" />
           <p className="academy-lede">
-            Only approved listings appear in the public member directory.
+            Only approved listings appear in the public business directory.
             Approve, request changes or reject each submission.
           </p>
           {status === "loading" ? (
@@ -254,7 +255,7 @@ export default function BusinessReviewPage() {
               <ShieldAlert size={18} aria-hidden="true" />
               <span>
                 Sign in with an approved club email to review listings.{" "}
-                <Link to="/membership/sign-in">Sign in</Link>
+                <Link to="/businesses/sign-in">Sign in</Link>
               </span>
             </div>
           ) : null}

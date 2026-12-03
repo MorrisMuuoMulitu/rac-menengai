@@ -16,7 +16,7 @@ import {
   SignUp,
 } from "@clerk/react";
 import { ArrowLeft, IdCard, ShieldCheck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { PageMeta } from "../components/ui";
 import "../academy.css";
 
@@ -87,30 +87,53 @@ function AuthShell({
 }
 
 export function SignInPage() {
+  const business = useLocation().pathname.startsWith("/businesses");
+  const destination = business ? "/businesses/manage" : "/membership/academy";
   return (
     <>
       <PageMeta
-        title="Sign in"
-        description="Sign in to the Rotaract Club of Menengai membership academy."
+        title={business ? "Business directory sign in" : "Sign in"}
+        description={
+          business
+            ? "Sign in to create and manage Rotaract Club of Menengai business directory listings."
+            : "Sign in to the Rotaract Club of Menengai membership academy."
+        }
         robots="noindex"
       />
       <AuthShell
-        title="Sign in to save your progress"
-        lead="Your place in the course, your marked answers and your proposal are kept against your account, so you can stop and come back on any device."
+        title={
+          business
+            ? "Sign in to manage your business listings"
+            : "Sign in to save your progress"
+        }
+        lead={
+          business
+            ? "Use your account to create and update business listings. Every listing and edit is reviewed by a club admin before it appears publicly."
+            : "Your place in the course, your marked answers and your proposal are kept against your account, so you can stop and come back on any device."
+        }
         points={[
           {
             icon: <ShieldCheck size={16} aria-hidden="true" />,
-            text: "Marked on the club’s server, not in your browser",
+            text: business
+              ? "Your listings are stored securely by the club"
+              : "Marked on the club’s server, not in your browser",
           },
           {
             icon: <IdCard size={16} aria-hidden="true" />,
-            text: "Only the club’s membership team can see your answers",
+            text: business
+              ? "Only approved listings appear in the public directory"
+              : "Only the club’s membership team can see your answers",
           },
         ]}
         alternate={
           <>
-            No account yet? <Link to="/membership/register">Create one</Link> —
-            it is free and takes a minute.
+            No account yet?{" "}
+            <Link
+              to={business ? "/businesses/register" : "/membership/register"}
+            >
+              Create one
+            </Link>{" "}
+            — it is free and takes a minute.
           </>
         }
       >
@@ -118,8 +141,8 @@ export function SignInPage() {
           <ClerkProvider
             publishableKey={PUBLISHABLE_KEY}
             appearance={APPEARANCE}
-            signInFallbackRedirectUrl="/membership/academy"
-            signUpFallbackRedirectUrl="/membership/academy"
+            signInFallbackRedirectUrl={destination}
+            signUpFallbackRedirectUrl={destination}
           >
             <SignIn routing="hash" oauthFlow="redirect" />
           </ClerkProvider>
@@ -132,16 +155,32 @@ export function SignInPage() {
 }
 
 export function SignUpPage() {
+  const business = useLocation().pathname.startsWith("/businesses");
+  const destination = business ? "/businesses/manage" : "/membership/academy";
   return (
     <>
       <PageMeta
-        title="Create your academy account"
-        description="Register for the Rotaract Club of Menengai membership academy and track your progress through the course."
+        title={
+          business
+            ? "Create a business directory account"
+            : "Create your academy account"
+        }
+        description={
+          business
+            ? "Create an account to submit and manage Rotaract Club of Menengai business directory listings."
+            : "Register for the Rotaract Club of Menengai membership academy and track your progress through the course."
+        }
         robots="noindex"
       />
       <AuthShell
-        title="Create your account"
-        lead="An account is what makes the course yours. Your place is saved, your answers are marked on the club’s server, and the membership team can see how far you have come."
+        title={
+          business ? "Create your business account" : "Create your account"
+        }
+        lead={
+          business
+            ? "Create an account to submit business listings. Club admins review every listing before publication."
+            : "An account is what makes the course yours. Your place is saved, your answers are marked on the club’s server, and the membership team can see how far you have come."
+        }
         points={[
           {
             icon: <ShieldCheck size={16} aria-hidden="true" />,
@@ -149,13 +188,18 @@ export function SignUpPage() {
           },
           {
             icon: <IdCard size={16} aria-hidden="true" />,
-            text: "Finishing the course unlocks the joining steps",
+            text: business
+              ? "Every listing requires admin approval"
+              : "Finishing the course unlocks the joining steps",
           },
         ]}
         alternate={
           <>
             Already registered?{" "}
-            <Link to="/membership/sign-in">Sign in instead</Link>.
+            <Link to={business ? "/businesses/sign-in" : "/membership/sign-in"}>
+              Sign in instead
+            </Link>
+            .
           </>
         }
       >
@@ -163,8 +207,8 @@ export function SignUpPage() {
           <ClerkProvider
             publishableKey={PUBLISHABLE_KEY}
             appearance={APPEARANCE}
-            signInFallbackRedirectUrl="/membership/academy"
-            signUpFallbackRedirectUrl="/membership/academy"
+            signInFallbackRedirectUrl={destination}
+            signUpFallbackRedirectUrl={destination}
           >
             <SignUp routing="hash" oauthFlow="redirect" />
           </ClerkProvider>
@@ -177,6 +221,8 @@ export function SignUpPage() {
 }
 
 export function SsoCallbackPage() {
+  const business = useLocation().pathname.startsWith("/businesses");
+  const destination = business ? "/businesses/manage" : "/membership/academy";
   if (!PUBLISHABLE_KEY) return <Unavailable />;
   return (
     <section className="academy-signin-page">
@@ -186,8 +232,8 @@ export function SsoCallbackPage() {
         </p>
         <ClerkProvider publishableKey={PUBLISHABLE_KEY} appearance={APPEARANCE}>
           <AuthenticateWithRedirectCallback
-            signInForceRedirectUrl="/membership/academy"
-            signUpForceRedirectUrl="/membership/academy"
+            signInForceRedirectUrl={destination}
+            signUpForceRedirectUrl={destination}
           />
         </ClerkProvider>
       </div>

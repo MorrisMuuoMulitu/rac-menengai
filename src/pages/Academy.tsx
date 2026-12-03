@@ -522,7 +522,6 @@ export default function AcademyPage() {
             <Link to="/membership/queue">Applications</Link>
             <Link to="/membership/learners">Learners</Link>
             <Link to="/membership/enquiries">Enquiries</Link>
-            <Link to="/membership/businesses/review">Business listings</Link>
           </div>
         ) : null}
       </header>

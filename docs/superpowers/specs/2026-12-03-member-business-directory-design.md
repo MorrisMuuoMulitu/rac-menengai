@@ -95,17 +95,17 @@ Fixed categories avoid a long, inconsistent tag cloud:
 
 Route: `/businesses`
 
-The page introduces the directory as member-owned businesses approved by the club. Visitors can search and filter by category. Cards show the business name, category, tagline, service area, a short description and direct contact actions.
+The page introduces the directory as an independent club-approved business directory. Visitors can search and filter by category. Cards show the business name, category, tagline, service area, a short description and direct contact actions.
 
 The first release uses a strong typographic monogram and category label instead of user-supplied images. This avoids unsafe remote images and the absence of configured object storage.
 
-The main navigation and footer gain a **Member businesses** link.
+The main navigation and footer gain a **Businesses** link.
 
 ## Member Experience
 
-Route: `/membership/businesses`
+Route: `/businesses/manage`
 
-Signed-out visitors see the normal academy sign-in prompt. Signed-in users see:
+Signed-out visitors use the separate business-directory sign-in. Signed-in users see:
 
 - Their existing listings and current review status
 - Admin review notes when changes are requested
@@ -117,7 +117,7 @@ The page holds at most three listings per user. Business contact details remain 
 
 ## Admin Experience
 
-Route: `/membership/businesses/review`
+Route: `/businesses/review`
 
 Only verified admins from the existing reviewer allowlist can open this page. It shows pending and recently reviewed listings with owner identity, submitted details, timestamps and review controls.
 
@@ -164,4 +164,4 @@ The row is keyed by UUID and scoped by `club_id` and `user_id`. Status transitio
 
 ## Rollout
 
-The feature stays on `codex/member-business-directory` until reviewed. It is not merged to `main` or deployed to production as part of this branch.
+The business directory is a standalone entity. It does not use academy navigation, academy dashboard routes or membership pages. The feature stays on `codex/member-business-directory` until reviewed and is not merged to `main` or deployed to production as part of this branch.

@@ -38,6 +38,7 @@ import AuthRouteBoundary from "./academy/AuthRouteBoundary";
 import MemberBusinessesPage from "./pages/MemberBusinesses";
 import BusinessReviewPage from "./pages/BusinessReview";
 import BusinessesPage from "./pages/Businesses";
+import BusinessPortalLayout from "./businesses/BusinessPortalLayout";
 
 const AUTH_CHUNK_TIMEOUT = 10_000;
 function lazyAuth<T extends { default: ComponentType }>(
@@ -82,7 +83,11 @@ export default function App() {
    * them two stacked headers and the full marketing footer.
    */
   const learning =
-    /^\/membership\/(academy|queue|learners|enquiries|businesses)(\/|$)/.test(
+    /^\/membership\/(academy|queue|learners|enquiries)(\/|$)/.test(
+      useLocation().pathname,
+    );
+  const businessPortal =
+    /^\/businesses\/(manage|review|sign-in|register|sso-callback)(\/|$)/.test(
       useLocation().pathname,
     );
   return (
@@ -91,8 +96,8 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      {!learning && <AnnouncementBar />}
-      {!learning && <Header />}
+      {!learning && !businessPortal && <AnnouncementBar />}
+      {!learning && !businessPortal && <Header />}
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -128,15 +133,44 @@ export default function App() {
               element={<LearnerProgressPage />}
             />
             <Route path="/membership/enquiries" element={<EnquiriesPage />} />
+          </Route>
+          <Route element={<BusinessPortalLayout />}>
             <Route
-              path="/membership/businesses"
+              path="/businesses/manage"
               element={<MemberBusinessesPage />}
             />
-            <Route
-              path="/membership/businesses/review"
-              element={<BusinessReviewPage />}
-            />
+            <Route path="/businesses/review" element={<BusinessReviewPage />} />
           </Route>
+          <Route
+            path="/businesses/sign-in"
+            element={
+              <AuthRouteBoundary>
+                <Suspense fallback={null}>
+                  <SignInPage />
+                </Suspense>
+              </AuthRouteBoundary>
+            }
+          />
+          <Route
+            path="/businesses/register"
+            element={
+              <AuthRouteBoundary>
+                <Suspense fallback={null}>
+                  <SignUpPage />
+                </Suspense>
+              </AuthRouteBoundary>
+            }
+          />
+          <Route
+            path="/businesses/sso-callback"
+            element={
+              <AuthRouteBoundary>
+                <Suspense fallback={null}>
+                  <SsoCallbackPage />
+                </Suspense>
+              </AuthRouteBoundary>
+            }
+          />
           {/* Its own chunk, so Clerk is fetched only when someone signs in. */}
           <Route
             path="/membership/sign-in"
@@ -190,7 +224,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-      {learning ? (
+      {learning || businessPortal ? (
         <footer className="academy-simple-footer">
           <Link to="/">Rotaract Club of Menengai</Link>
           <Link to="/privacy">Privacy</Link>

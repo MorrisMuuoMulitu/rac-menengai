@@ -33,7 +33,7 @@ const APPEARANCE = {
   },
 } as const;
 
-function Publisher() {
+function Publisher({ redirectUrl }: { redirectUrl: string }) {
   const publish = useAccountPublisher();
   const { isLoaded, isSignedIn, getToken } = useAuth();
   const { user } = useUser();
@@ -56,9 +56,9 @@ function Publisher() {
           return null;
         }
       },
-      signOut: () => clerk.signOut({ redirectUrl: "/membership/academy" }),
+      signOut: () => clerk.signOut({ redirectUrl }),
     }),
-    [isLoaded, isSignedIn, getToken, user, clerk],
+    [isLoaded, isSignedIn, getToken, user, clerk, redirectUrl],
   );
 
   useEffect(() => {
@@ -68,17 +68,21 @@ function Publisher() {
   return null;
 }
 
-export default function ClerkBridge() {
+export default function ClerkBridge({
+  redirectUrl = "/membership/academy",
+}: {
+  redirectUrl?: string;
+}) {
   if (!PUBLISHABLE_KEY) return null;
   return (
     <ClerkProvider
       publishableKey={PUBLISHABLE_KEY}
       appearance={APPEARANCE}
-      afterSignOutUrl="/membership/academy"
-      signInFallbackRedirectUrl="/membership/academy"
-      signUpFallbackRedirectUrl="/membership/academy"
+      afterSignOutUrl={redirectUrl}
+      signInFallbackRedirectUrl={redirectUrl}
+      signUpFallbackRedirectUrl={redirectUrl}
     >
-      <Publisher />
+      <Publisher redirectUrl={redirectUrl} />
     </ClerkProvider>
   );
 }
