@@ -11,6 +11,7 @@ export const routes = [
   "/learn",
   "/projects",
   "/awards",
+  "/businesses",
   "/leadership",
   "/events",
   "/membership",
@@ -22,6 +23,8 @@ export const routes = [
   "/membership/queue",
   "/membership/learners",
   "/membership/enquiries",
+  "/membership/businesses",
+  "/membership/businesses/review",
   "/contact",
   "/partnerships",
   "/privacy",
@@ -32,6 +35,7 @@ export const routes = [
 const titles: Record<string, string> = {
   "/": "Community service in Nakuru",
   "/events": "Events & fellowship",
+  "/businesses": "Member businesses",
   "/membership/orientation": "New member orientation",
   "/membership/academy": "Membership academy",
   "/membership/sign-in": "Sign in",
@@ -40,6 +44,8 @@ const titles: Record<string, string> = {
   "/membership/queue": "Membership applications",
   "/membership/learners": "Learner progress",
   "/membership/enquiries": "Website enquiries",
+  "/membership/businesses": "My business listings",
+  "/membership/businesses/review": "Business listings review",
   "/about/district-9215": "Rotary District 9215",
   "/partnerships": "Partnerships",
   "/privacy": "Privacy",
@@ -55,6 +61,8 @@ const descriptions: Record<string, string> = {
     "Explore Rotary International, its seven areas of focus, the Four-Way Test and the Rotary family that includes the Rotaract Club of Menengai.",
   "/events":
     "Plan a visit to Menengai’s Thursday fellowship in Nakuru and explore the club’s community projects, event reports and photo galleries.",
+  "/businesses":
+    "Discover businesses owned or run by members of the Rotaract Club of Menengai. Every listing is approved by a club admin.",
   "/membership/orientation":
     "The Rotaract Club of Menengai’s passcode-protected member orientation course: Rotaract foundations, service, leadership and club participation.",
   "/membership/academy":

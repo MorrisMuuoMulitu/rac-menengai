@@ -72,6 +72,10 @@
       "dest": "/awards/index.html"
     },
     {
+      "src": "^/businesses/?$",
+      "dest": "/businesses/index.html"
+    },
+    {
       "src": "^/leadership/?$",
       "dest": "/leadership/index.html"
     },

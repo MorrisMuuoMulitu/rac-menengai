@@ -37,6 +37,7 @@ import AcademySearchPage from "./pages/AcademySearch";
 import AuthRouteBoundary from "./academy/AuthRouteBoundary";
 import MemberBusinessesPage from "./pages/MemberBusinesses";
 import BusinessReviewPage from "./pages/BusinessReview";
+import BusinessesPage from "./pages/Businesses";
 
 const AUTH_CHUNK_TIMEOUT = 10_000;
 function lazyAuth<T extends { default: ComponentType }>(
@@ -102,6 +103,7 @@ export default function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           <Route path="/awards" element={<AwardsPage />} />
+          <Route path="/businesses" element={<BusinessesPage />} />
           <Route path="/leadership" element={<LeadershipPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/events/:slug" element={<EventDetail />} />

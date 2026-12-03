@@ -1,0 +1,106 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import type { PublicBusinessListing } from "../../shared/member-businesses";
+import { BusinessesView } from "./Businesses";
+
+afterEach(cleanup);
+
+const listings: PublicBusinessListing[] = [
+  {
+    id: "listing-1",
+    businessName: "Menengai Studio",
+    category: "Creative services",
+    tagline: "Photography and visual storytelling in Nakuru.",
+    description:
+      "Menengai Studio documents community projects, people and businesses with thoughtful photography and video.",
+    services:
+      "Event photography, business portraits, video production and visual storytelling.",
+    location: "Nakuru, Kenya",
+    website: "https://example.com",
+    email: "hello@example.com",
+    phone: "+254 700 000 000",
+    whatsapp: "254700000000",
+    publishedAt: "2026-12-03T11:00:00.000Z",
+  },
+  {
+    id: "listing-2",
+    businessName: "Afya Wellness",
+    category: "Health and wellness",
+    tagline: "Community wellness and physiotherapy services.",
+    description:
+      "Afya Wellness provides accessible physiotherapy, workplace wellness and community health education.",
+    services: "Physiotherapy, wellness workshops and health education.",
+    location: "Nakuru County",
+    website: null,
+    email: "care@afya.example",
+    phone: "+254 711 000 000",
+    whatsapp: null,
+    publishedAt: "2026-12-02T11:00:00.000Z",
+  },
+];
+
+describe("public business directory", () => {
+  function renderView(items: PublicBusinessListing[]) {
+    return render(
+      <MemoryRouter>
+        <BusinessesView listings={items} loading={false} error="" />
+      </MemoryRouter>,
+    );
+  }
+
+  it("keeps the directory empty when no listing is published", () => {
+    renderView([]);
+    expect(screen.getByText(/no approved member businesses yet/i)).toBeTruthy();
+  });
+
+  it("filters by category and searches business copy", () => {
+    renderView(listings);
+    fireEvent.change(screen.getByLabelText("Filter by category"), {
+      target: { value: "Health and wellness" },
+    });
+    expect(screen.getByText("Afya Wellness")).toBeTruthy();
+    expect(screen.queryByText("Menengai Studio")).toBeNull();
+
+    fireEvent.change(screen.getByLabelText("Filter by category"), {
+      target: { value: "All categories" },
+    });
+    fireEvent.change(screen.getByLabelText("Search member businesses"), {
+      target: { value: "video" },
+    });
+    expect(screen.getByText("Menengai Studio")).toBeTruthy();
+    expect(screen.queryByText("Afya Wellness")).toBeNull();
+  });
+
+  it("renders direct client contact actions", () => {
+    renderView(listings);
+    const card = screen.getByText("Menengai Studio").closest("article")!;
+    expect(
+      within(card)
+        .getByRole("link", { name: "Visit Menengai Studio website" })
+        .getAttribute("href"),
+    ).toBe("https://example.com");
+    expect(
+      within(card)
+        .getByRole("link", { name: "Email Menengai Studio" })
+        .getAttribute("href"),
+    ).toBe("mailto:hello@example.com");
+    expect(
+      within(card)
+        .getByRole("link", { name: "Call Menengai Studio" })
+        .getAttribute("href"),
+    ).toBe("tel:+254700000000");
+    expect(
+      within(card)
+        .getByRole("link", { name: "Message Menengai Studio on WhatsApp" })
+        .getAttribute("href"),
+    ).toBe("https://wa.me/254700000000");
+  });
+});

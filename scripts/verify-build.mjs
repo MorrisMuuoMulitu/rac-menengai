@@ -26,6 +26,8 @@ assert.ok(paths.length > 0, "Sitemap must contain public club-domain routes");
 for (const privatePath of [
   "/membership/learners",
   "/membership/queue",
+  "/membership/businesses",
+  "/membership/businesses/review",
   "/membership/sign-in",
   "/membership/register",
   "/membership/orientation",

@@ -191,6 +191,7 @@ export function Footer() {
           <Link to="/about">About the club</Link>
           <Link to="/projects">Our projects</Link>
           <Link to="/events">Events & fellowship</Link>
+          <Link to="/businesses">Member businesses</Link>
           <Link to="/awards">Club archive</Link>
         </div>
         <div className="footer-col">
