@@ -293,11 +293,12 @@ export function EventDetail() {
               <p>{event.outcome}</p>
             </section>
           ) : null}
-          <p>
-            {event.start
-              ? `Confirmed times: ${event.start}${event.end ? `–${event.end}` : ""}.`
-              : "Exact start and end times were not recorded in the source. Calendar export is available only for events with confirmed times."}
-          </p>
+          {event.start ? (
+            <p>
+              Confirmed times: {event.start}
+              {event.end ? `–${event.end}` : ""}.
+            </p>
+          ) : null}
           {/* Records differ: some cite an external report, others come from the
               club's own bulletin. Render only what the record actually has. */}
           <p>
