@@ -10,6 +10,7 @@ import {
   ArrowLeft,
   BriefcaseBusiness,
   Camera,
+  CheckCircle2,
   Images,
   Loader2,
   Play,
@@ -100,6 +101,7 @@ export function MemberBusinessesView({
   const [form, setForm] = useState<BusinessListingInput>(EMPTY_FORM);
   const [fields, setFields] = useState<BusinessFieldErrors>({});
   const [localError, setLocalError] = useState("");
+  const [success, setSuccess] = useState("");
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const libraryInput = useRef<HTMLInputElement>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
@@ -118,6 +120,7 @@ export function MemberBusinessesView({
     setForm(listingInput(listing));
     setFields({});
     setLocalError("");
+    setSuccess("");
   }
 
   function reset() {
@@ -125,6 +128,7 @@ export function MemberBusinessesView({
     setForm(EMPTY_FORM);
     setFields({});
     setLocalError("");
+    setSuccess("");
     setUploadProgress(null);
   }
 
@@ -195,8 +199,16 @@ export function MemberBusinessesView({
     }
     setLocalError("");
     try {
+      const wasEditing = Boolean(editingId);
       const saved = await onSave(editingId, form);
-      if (saved) reset();
+      if (saved) {
+        reset();
+        setSuccess(
+          wasEditing
+            ? "Changes submitted for review. Your listing stays private until an admin approves it. We’ll email you with the decision."
+            : "Listing submitted. It is now with the club for review. We’ll email you when it is approved or if changes are needed.",
+        );
+      }
     } catch {
       setLocalError(
         "Your business listing did not save. Your details are still here.",
@@ -285,6 +297,11 @@ export function MemberBusinessesView({
           <p className="academy-notice info">
             This edit returns to admin review. The listing will be removed from
             public view until it is approved again.
+          </p>
+        ) : null}
+        {success ? (
+          <p className="academy-notice good" role="status" aria-live="polite">
+            <CheckCircle2 size={17} aria-hidden="true" /> {success}
           </p>
         ) : null}
         {error || localError ? (

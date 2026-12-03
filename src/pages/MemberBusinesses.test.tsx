@@ -182,6 +182,73 @@ describe("member business dashboard", () => {
     ).toBe("Menengai Studio Updated");
   });
 
+  it("confirms immediately when edited details are sent back for review", async () => {
+    const onSave = vi.fn().mockResolvedValue(true);
+    render(
+      <MemberBusinessesView
+        listings={[published]}
+        busy={false}
+        error=""
+        onSave={onSave}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Save and send for review" }),
+    );
+
+    expect(
+      await screen.findByText(/Changes submitted for review/i),
+    ).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toMatch(/email you/i);
+  });
+
+  it("confirms a new listing is submitted for review", async () => {
+    const onSave = vi.fn().mockResolvedValue(true);
+    render(
+      <MemberBusinessesView
+        listings={[]}
+        busy={false}
+        error=""
+        onSave={onSave}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Business name"), {
+      target: { value: "Menengai Studio" },
+    });
+    fireEvent.change(screen.getByLabelText("Short tagline"), {
+      target: { value: "Photography and visual storytelling in Nakuru." },
+    });
+    fireEvent.change(screen.getByLabelText("What the business does"), {
+      target: {
+        value:
+          "Menengai Studio documents community projects, people and businesses with thoughtful photography and video.",
+      },
+    });
+    fireEvent.change(screen.getByLabelText("Services offered"), {
+      target: {
+        value:
+          "Event photography, business portraits, video production and visual storytelling.",
+      },
+    });
+    fireEvent.change(screen.getByLabelText("Location or service area"), {
+      target: { value: "Nakuru, Kenya" },
+    });
+    fireEvent.change(screen.getByLabelText("Public business email"), {
+      target: { value: "hello@example.com" },
+    });
+    fireEvent.click(
+      screen.getByRole("checkbox", {
+        name: /club may publish these business contact details/i,
+      }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Submit for review" }));
+
+    expect(
+      await screen.findByText(/Listing submitted\. It is now with the club/i),
+    ).toBeTruthy();
+  });
+
   it("shows a visible error when the member's listings cannot load", async () => {
     api.load.mockRejectedValue(new Error("offline"));
     render(
