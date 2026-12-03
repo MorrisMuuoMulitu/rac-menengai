@@ -107,7 +107,7 @@ describe("public content boundaries", () => {
     expect(dinner?.giving?.pledgeNote).toContain("30 seconds");
     expect(dinner?.giving?.donateNote).toContain("My Rotary");
     expect(dinner?.giving?.challenge).toBe(
-      "Together, let’s show District 9215 that Menengai funds the IMPACT.",
+      "Every pledge and donation helps Menengai create lasting impact through The Rotary Foundation.",
     );
     expect(dinner?.giving?.donateUrl).toBe("https://my.rotary.org/en/donate");
     expect(dinner?.giving?.poster.src).toBe(

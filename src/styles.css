@@ -4840,13 +4840,13 @@ h3 {
   line-height: 1.5;
 }
 .trf-giving-donate {
-  border-color: rgba(255, 255, 255, 0.72);
-  background: transparent;
-  color: #fff;
-}
-.trf-giving-donate:hover {
   border-color: var(--gold);
   background: var(--gold);
+  color: var(--navy-950);
+}
+.trf-giving-donate:hover {
+  border-color: #e7b754;
+  background: #e7b754;
   color: var(--navy-950);
 }
 .trf-giving-story-link {
