@@ -8,6 +8,7 @@
  */
 
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { CLERK_AVAILABLE_HERE } from "./clerk-runtime";
 
 export interface Account {
   /**
@@ -26,9 +27,7 @@ export interface Account {
   signOut: (() => Promise<void>) | null;
 }
 
-const HAS_SIGN_IN_PROVIDER = Boolean(
-  String(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? "").trim(),
-);
+const HAS_SIGN_IN_PROVIDER = CLERK_AVAILABLE_HERE;
 
 export const ANONYMOUS: Account = {
   ready: !HAS_SIGN_IN_PROVIDER,

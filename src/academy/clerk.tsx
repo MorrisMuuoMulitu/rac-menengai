@@ -10,10 +10,9 @@
 import { useEffect, useMemo } from "react";
 import { ClerkProvider, useAuth, useClerk, useUser } from "@clerk/react";
 import { useAccountPublisher, type Account } from "./account";
+import { CLERK_AVAILABLE_HERE, CLERK_PUBLISHABLE_KEY } from "./clerk-runtime";
 
-const PUBLISHABLE_KEY = String(
-  import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? "",
-).trim();
+const PUBLISHABLE_KEY = CLERK_PUBLISHABLE_KEY;
 
 const APPEARANCE = {
   variables: {
@@ -73,7 +72,7 @@ export default function ClerkBridge({
 }: {
   redirectUrl?: string;
 }) {
-  if (!PUBLISHABLE_KEY) return null;
+  if (!CLERK_AVAILABLE_HERE) return null;
   return (
     <ClerkProvider
       publishableKey={PUBLISHABLE_KEY}

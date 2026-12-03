@@ -18,11 +18,14 @@ import {
 import { ArrowLeft, IdCard, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { PageMeta } from "../components/ui";
+import {
+  CLERK_AVAILABLE_HERE,
+  CLERK_PUBLISHABLE_KEY,
+  PRODUCTION_KEY_ON_LOCAL,
+} from "./clerk-runtime";
 import "../academy.css";
 
-const PUBLISHABLE_KEY = String(
-  import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? "",
-).trim();
+const PUBLISHABLE_KEY = CLERK_PUBLISHABLE_KEY;
 
 const APPEARANCE = {
   variables: {
@@ -44,8 +47,9 @@ const APPEARANCE = {
 function Unavailable() {
   return (
     <p className="academy-notice info">
-      Accounts are not switched on for this deployment. Ask the membership team
-      for the passcode course instead.
+      {PRODUCTION_KEY_ON_LOCAL
+        ? "Secure sign-in cannot run on localhost with the production Clerk key. Use the deployed site or configure a development Clerk key."
+        : "Accounts are not switched on for this deployment. Ask the membership team for help with access."}
     </p>
   );
 }
@@ -63,11 +67,16 @@ function AuthShell({
   children: React.ReactNode;
   alternate: React.ReactNode;
 }) {
+  const business = useLocation().pathname.startsWith("/businesses");
   return (
     <section className="academy-signin-page">
       <div className="container academy-signin-page-inner">
-        <Link className="academy-signin-page-back" to="/membership/academy">
-          <ArrowLeft size={15} aria-hidden="true" /> Back to the course
+        <Link
+          className="academy-signin-page-back"
+          to={business ? "/businesses" : "/membership/academy"}
+        >
+          <ArrowLeft size={15} aria-hidden="true" />{" "}
+          {business ? "Back to the business directory" : "Back to the course"}
         </Link>
         <h1>{title}</h1>
         <p>{lead}</p>
@@ -137,7 +146,7 @@ export function SignInPage() {
           </>
         }
       >
-        {PUBLISHABLE_KEY ? (
+        {CLERK_AVAILABLE_HERE ? (
           <ClerkProvider
             publishableKey={PUBLISHABLE_KEY}
             appearance={APPEARANCE}
@@ -203,7 +212,7 @@ export function SignUpPage() {
           </>
         }
       >
-        {PUBLISHABLE_KEY ? (
+        {CLERK_AVAILABLE_HERE ? (
           <ClerkProvider
             publishableKey={PUBLISHABLE_KEY}
             appearance={APPEARANCE}
@@ -223,7 +232,7 @@ export function SignUpPage() {
 export function SsoCallbackPage() {
   const business = useLocation().pathname.startsWith("/businesses");
   const destination = business ? "/businesses/manage" : "/membership/academy";
-  if (!PUBLISHABLE_KEY) return <Unavailable />;
+  if (!CLERK_AVAILABLE_HERE) return <Unavailable />;
   return (
     <section className="academy-signin-page">
       <div className="container academy-signin-page-inner">
