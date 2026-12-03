@@ -28,6 +28,10 @@ export function TrfGivingFeature({
           </p>
           <h2 id={headingId}>{giving.title}</h2>
           <p className="trf-giving-lead">{giving.description}</p>
+          <div className="trf-giving-challenge">
+            <p>{giving.challenge}</p>
+            <span>{giving.completion}</span>
+          </div>
           <dl className="trf-giving-facts">
             <div>
               <dt>Gift</dt>
@@ -41,13 +45,23 @@ export function TrfGivingFeature({
           <div className="trf-giving-actions">
             <a
               className="btn btn-primary btn-md"
-              href={giving.donateUrl}
+              href={giving.pledgeUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Donate via My Rotary <ArrowUpRight size={17} aria-hidden="true" />
+              Pledge now <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            {variant !== "event" ? (
+            {variant === "event" ? (
+              <a
+                className="trf-giving-story-link"
+                href={giving.donateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Donate directly via My Rotary
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ) : (
               <Link
                 className="trf-giving-story-link"
                 to={`/events/${event.slug}`}
@@ -55,7 +69,7 @@ export function TrfGivingFeature({
                 Read the Foundation Dinner story
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
-            ) : null}
+            )}
           </div>
         </div>
         <figure className="trf-giving-poster">

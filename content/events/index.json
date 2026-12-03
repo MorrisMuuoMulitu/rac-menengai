@@ -91,12 +91,15 @@
     ],
     "registrationUrl": null,
     "giving": {
-      "eyebrow": "TRF Giving Gang",
-      "title": "A $100 pledge to The Rotary Foundation",
-      "description": "President Wanjiku Nguru has donated at least $100 to The Rotary Foundation, joining the TRF Giving Gang as a Sustaining Member. Her gift supports the Foundation’s work in clean water, maternal healthcare, education and local economic empowerment.",
+      "eyebrow": "Every Rotaractor · TRF Pledge",
+      "title": "TRF pledge starts with me.",
+      "description": "Not tomorrow. Today. Pledge ANY amount right now, even $10. The District 9215 pledge form takes about 30 seconds, and every gift supports the Foundation’s work in clean water, maternal healthcare, education and local economic empowerment.",
       "amount": "$100",
       "recognition": "Sustaining Member",
       "donor": "Wanjiku Nguru",
+      "pledgeUrl": "https://trfpledge.rotary9215.org/",
+      "challenge": "Let’s show District 9215 that Menengai is not just about fun, we fund the IMPACT.",
+      "completion": "Drop a ✅ or screenshot when done.",
       "donateUrl": "https://my.rotary.org/en/donate",
       "poster": {
         "src": "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-trf-sustaining-member.webp",
