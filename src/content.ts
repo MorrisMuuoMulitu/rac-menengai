@@ -46,8 +46,9 @@ export interface EventGiving {
   recognition: string;
   donor: string;
   pledgeUrl: string;
+  pledgeNote: string;
+  donateNote: string;
   challenge: string;
-  completion: string;
   donateUrl: string;
   poster: StoryPhoto;
 }

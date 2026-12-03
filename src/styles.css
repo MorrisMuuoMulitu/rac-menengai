@@ -4796,12 +4796,6 @@ h3 {
   font-weight: 700;
   line-height: 1.15;
 }
-.trf-giving-challenge span {
-  display: block;
-  margin-top: 0.45rem;
-  color: #aeb8c8;
-  font-size: 0.78rem;
-}
 .trf-giving-facts {
   display: flex;
   gap: clamp(2rem, 5vw, 4rem);
@@ -4825,16 +4819,42 @@ h3 {
   font-weight: 700;
 }
 .trf-giving-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 58ch;
+}
+.trf-giving-action {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.trf-giving-action .btn {
+  justify-content: center;
+  width: 100%;
+}
+.trf-giving-action span {
+  color: #aeb8c8;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.trf-giving-donate {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  color: #fff;
+}
+.trf-giving-donate:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy-950);
 }
 .trf-giving-story-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
+  margin-top: 1rem;
   color: #fff;
   font-size: 0.9rem;
   font-weight: 700;
@@ -4881,6 +4901,9 @@ h3 {
 @media (max-width: 520px) {
   .trf-giving-facts {
     gap: 1.4rem;
+  }
+  .trf-giving-actions {
+    grid-template-columns: 1fr;
   }
   .trf-giving-actions .btn {
     justify-content: center;

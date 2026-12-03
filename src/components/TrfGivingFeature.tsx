@@ -30,7 +30,6 @@ export function TrfGivingFeature({
           <p className="trf-giving-lead">{giving.description}</p>
           <div className="trf-giving-challenge">
             <p>{giving.challenge}</p>
-            <span>{giving.completion}</span>
           </div>
           <dl className="trf-giving-facts">
             <div>
@@ -43,34 +42,39 @@ export function TrfGivingFeature({
             </div>
           </dl>
           <div className="trf-giving-actions">
-            <a
-              className="btn btn-primary btn-md"
-              href={giving.pledgeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Pledge now <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            {variant === "event" ? (
+            <div className="trf-giving-action">
               <a
-                className="trf-giving-story-link"
+                className="btn btn-primary btn-md"
+                href={giving.pledgeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pledge now <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+              <span>{giving.pledgeNote}</span>
+            </div>
+            <div className="trf-giving-action">
+              <a
+                className="btn btn-secondary btn-md trf-giving-donate"
                 href={giving.donateUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Donate directly via My Rotary
+                Donate via My Rotary{" "}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-            ) : (
-              <Link
-                className="trf-giving-story-link"
-                to={`/events/${event.slug}`}
-              >
-                Read the Foundation Dinner story
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-            )}
+              <span>{giving.donateNote}</span>
+            </div>
           </div>
+          {variant !== "event" ? (
+            <Link
+              className="trf-giving-story-link"
+              to={`/events/${event.slug}`}
+            >
+              Read the Foundation Dinner story
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          ) : null}
         </div>
         <figure className="trf-giving-poster">
           <a

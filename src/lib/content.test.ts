@@ -104,7 +104,11 @@ describe("public content boundaries", () => {
     expect(dinner?.giving?.amount).toBe("$100");
     expect(dinner?.giving?.recognition).toBe("Sustaining Member");
     expect(dinner?.giving?.pledgeUrl).toBe("https://trfpledge.rotary9215.org/");
-    expect(dinner?.giving?.challenge).toContain("not just about fun");
+    expect(dinner?.giving?.pledgeNote).toContain("30 seconds");
+    expect(dinner?.giving?.donateNote).toContain("My Rotary");
+    expect(dinner?.giving?.challenge).toBe(
+      "Together, let’s show District 9215 that Menengai funds the IMPACT.",
+    );
     expect(dinner?.giving?.donateUrl).toBe("https://my.rotary.org/en/donate");
     expect(dinner?.giving?.poster.src).toBe(
       "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-trf-sustaining-member.webp",
