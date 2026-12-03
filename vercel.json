@@ -133,15 +133,22 @@
     },
     {
       "src": "^/membership/queue/?$",
-      "dest": "/membership/queue/index.html"
+      "dest": "/membership/admin?section=applications",
+      "status": 308
+    },
+    {
+      "src": "^/membership/admin/?$",
+      "dest": "/membership/admin/index.html"
     },
     {
       "src": "^/membership/learners/?$",
-      "dest": "/membership/learners/index.html"
+      "dest": "/membership/admin?section=learners",
+      "status": 308
     },
     {
       "src": "^/membership/enquiries/?$",
-      "dest": "/membership/enquiries/index.html"
+      "dest": "/membership/admin?section=enquiries",
+      "status": 308
     },
     {
       "src": "^/businesses/manage/?$",
@@ -149,11 +156,12 @@
     },
     {
       "src": "^/membership/businesses/?$",
-      "dest": "/businesses/index.html"
+      "dest": "/membership/admin?section=businesses",
+      "status": 308
     },
     {
       "src": "^/businesses/review/?$",
-      "dest": "/membership/businesses",
+      "dest": "/membership/admin?section=businesses",
       "status": 308
     },
     {

@@ -29,16 +29,13 @@ import NotFoundPage from "./pages/NotFound";
 import AcademyLayout from "./academy/AcademyLayout";
 import AcademyPage from "./pages/Academy";
 import AcademyLessonPage from "./pages/AcademyLesson";
-import ReviewQueuePage from "./pages/ReviewQueue";
-import LearnerProgressPage from "./pages/LearnerProgress";
 import VerifyCertificatePage from "./pages/VerifyCertificate";
-import EnquiriesPage from "./pages/Enquiries";
 import AcademySearchPage from "./pages/AcademySearch";
 import AuthRouteBoundary from "./academy/AuthRouteBoundary";
 import MemberBusinessesPage from "./pages/MemberBusinesses";
-import BusinessReviewPage from "./pages/BusinessReview";
 import BusinessesPage from "./pages/Businesses";
 import BusinessPortalLayout from "./businesses/BusinessPortalLayout";
+import AdminDashboardPage from "./pages/AdminDashboard";
 
 const AUTH_CHUNK_TIMEOUT = 10_000;
 function lazyAuth<T extends { default: ComponentType }>(
@@ -83,7 +80,7 @@ export default function App() {
    * them two stacked headers and the full marketing footer.
    */
   const learning =
-    /^\/membership\/(academy|queue|learners|enquiries|businesses)(\/|$)/.test(
+    /^\/membership\/(academy|admin|queue|learners|enquiries|businesses)(\/|$)/.test(
       useLocation().pathname,
     );
   const businessPortal =
@@ -127,16 +124,7 @@ export default function App() {
               path="/membership/academy/:step"
               element={<AcademyLessonPage />}
             />
-            <Route path="/membership/queue" element={<ReviewQueuePage />} />
-            <Route
-              path="/membership/learners"
-              element={<LearnerProgressPage />}
-            />
-            <Route path="/membership/enquiries" element={<EnquiriesPage />} />
-            <Route
-              path="/membership/businesses"
-              element={<BusinessReviewPage />}
-            />
+            <Route path="/membership/admin" element={<AdminDashboardPage />} />
           </Route>
           <Route element={<BusinessPortalLayout />}>
             <Route
@@ -146,7 +134,9 @@ export default function App() {
           </Route>
           <Route
             path="/businesses/review"
-            element={<Navigate to="/membership/businesses" replace />}
+            element={
+              <Navigate to="/membership/admin?section=businesses" replace />
+            }
           />
           <Route
             path="/businesses/sign-in"

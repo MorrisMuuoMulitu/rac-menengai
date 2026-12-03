@@ -2334,6 +2334,54 @@ a.chapter-lesson:hover {
 
 /* --------------------------------------------- business directory pages -- */
 
+.admin-dashboard-head {
+  padding: clamp(2.4rem, 5vw, 4.5rem) 0 1.4rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.admin-dashboard-head h1 {
+  margin: 0.4rem 0 0.8rem;
+}
+.admin-dashboard-head .academy-lede {
+  max-width: 65ch;
+}
+.admin-dashboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.6rem;
+}
+.admin-dashboard-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.admin-dashboard-tabs a:hover,
+.admin-dashboard-tabs a.active {
+  border-color: var(--pink-600);
+  background: var(--pink-600);
+  color: #fff;
+  text-decoration: none;
+}
+.admin-dashboard-embedded > .academy-queue {
+  padding-top: 2rem;
+}
+.admin-dashboard-embedded .academy-back,
+.admin-dashboard-embedded .academy-h1,
+.admin-dashboard-embedded > .academy-queue .academy-lede,
+.admin-dashboard-embedded > .academy-queue .account-chip,
+.admin-dashboard-embedded > .academy-queue .academy-queue-links {
+  display: none;
+}
+
 .member-businesses-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -2560,6 +2608,10 @@ a.chapter-lesson:hover {
   }
 }
 @media (max-width: 560px) {
+  .admin-dashboard-tabs a {
+    justify-content: center;
+    width: 100%;
+  }
   .member-businesses-heading,
   .member-business-list > li,
   .business-review-card > header {

@@ -12,11 +12,8 @@ const sitemapEntries = [];
 /* Pages we publish for people, not for search engines. */
 const NOINDEX = new Set([
   "/404",
-  "/membership/queue",
-  "/membership/learners",
-  "/membership/enquiries",
+  "/membership/admin",
   "/businesses/manage",
-  "/membership/businesses",
   "/businesses/sign-in",
   "/businesses/register",
   "/businesses/sso-callback",

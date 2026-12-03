@@ -519,10 +519,7 @@ export default function AcademyPage() {
         {data?.actor?.reviewer ? (
           <div className="container study-hero-admin">
             <span>Club desk</span>
-            <Link to="/membership/queue">Applications</Link>
-            <Link to="/membership/learners">Learners</Link>
-            <Link to="/membership/enquiries">Enquiries</Link>
-            <Link to="/membership/businesses">Businesses</Link>
+            <Link to="/membership/admin">Open admin dashboard</Link>
           </div>
         ) : null}
       </header>
