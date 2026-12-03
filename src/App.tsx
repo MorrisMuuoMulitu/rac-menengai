@@ -35,6 +35,7 @@ import VerifyCertificatePage from "./pages/VerifyCertificate";
 import EnquiriesPage from "./pages/Enquiries";
 import AcademySearchPage from "./pages/AcademySearch";
 import AuthRouteBoundary from "./academy/AuthRouteBoundary";
+import MemberBusinessesPage from "./pages/MemberBusinesses";
 
 const AUTH_CHUNK_TIMEOUT = 10_000;
 function lazyAuth<T extends { default: ComponentType }>(
@@ -79,7 +80,7 @@ export default function App() {
    * them two stacked headers and the full marketing footer.
    */
   const learning =
-    /^\/membership\/(academy|queue|learners|enquiries)(\/|$)/.test(
+    /^\/membership\/(academy|queue|learners|enquiries|businesses)(\/|$)/.test(
       useLocation().pathname,
     );
   return (
@@ -124,6 +125,10 @@ export default function App() {
               element={<LearnerProgressPage />}
             />
             <Route path="/membership/enquiries" element={<EnquiriesPage />} />
+            <Route
+              path="/membership/businesses"
+              element={<MemberBusinessesPage />}
+            />
           </Route>
           {/* Its own chunk, so Clerk is fetched only when someone signs in. */}
           <Route

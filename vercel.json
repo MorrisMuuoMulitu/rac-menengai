@@ -140,6 +140,10 @@
       "dest": "/membership/enquiries/index.html"
     },
     {
+      "src": "^/membership/businesses/?$",
+      "dest": "/membership/businesses/index.html"
+    },
+    {
       "src": "^/contact/?$",
       "dest": "/contact/index.html"
     },

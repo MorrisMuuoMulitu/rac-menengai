@@ -720,9 +720,19 @@
   color: var(--pink-700);
   background: var(--blush);
 }
-.academy-study-guide-steps div { display: grid; gap: 0.18rem; }
-.academy-study-guide-steps strong { font-size: 0.9rem; color: var(--ink-800); }
-.academy-study-guide-steps li div span { color: var(--ink-500); font-size: 0.8rem; line-height: 1.45; }
+.academy-study-guide-steps div {
+  display: grid;
+  gap: 0.18rem;
+}
+.academy-study-guide-steps strong {
+  font-size: 0.9rem;
+  color: var(--ink-800);
+}
+.academy-study-guide-steps li div span {
+  color: var(--ink-500);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
 
 /* ------------------------------------------------------ chapter cards ---- */
 
@@ -844,7 +854,9 @@
   overflow: hidden;
 }
 .chapter-card-progress span {
-  display: block; height: 100%; border-radius: inherit;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
   background: linear-gradient(90deg, var(--pink-600), var(--gold));
   transition: width 300ms var(--ease);
 }
@@ -1633,14 +1645,48 @@ a.chapter-lesson:hover {
 }
 
 .lesson-study-rhythm {
-  display: grid; gap: 0.75rem; padding: 1rem 1.1rem; margin: 0 0 1.7rem;
-  border: 1px solid var(--pink-200); border-radius: var(--radius);
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  margin: 0 0 1.7rem;
+  border: 1px solid var(--pink-200);
+  border-radius: var(--radius);
   background: linear-gradient(115deg, #fff8f3, var(--blush));
 }
-.lesson-study-rhythm-title { display: flex; align-items: center; gap: 0.5rem; color: var(--pink-700); font-size: 0.92rem; }
-.lesson-study-rhythm ol { list-style: none; display: grid; gap: 0.42rem; margin: 0; padding: 0; color: var(--ink-600); font-size: 0.88rem; }
-.lesson-study-rhythm li { display: flex; align-items: baseline; gap: 0.55rem; }
-.lesson-study-rhythm li span { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; flex: none; border-radius: 50%; background: #fff; color: var(--pink-700); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; }
+.lesson-study-rhythm-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--pink-700);
+  font-size: 0.92rem;
+}
+.lesson-study-rhythm ol {
+  list-style: none;
+  display: grid;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-600);
+  font-size: 0.88rem;
+}
+.lesson-study-rhythm li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+.lesson-study-rhythm li span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pink-700);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
 
 .academy-objectives {
   background: var(--paper-2);
@@ -1785,11 +1831,29 @@ a.chapter-lesson:hover {
   filter: brightness(1.12);
 }
 
-.academy-video-poster img, .academy-video-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.academy-video-poster img { object-fit: cover; opacity: 0.78; }
-.academy-video-shade { background: linear-gradient(180deg, rgba(7, 18, 28, 0.2), rgba(7, 18, 28, 0.82)); }
+.academy-video-poster img,
+.academy-video-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.academy-video-poster img {
+  object-fit: cover;
+  opacity: 0.78;
+}
+.academy-video-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 18, 28, 0.2),
+    rgba(7, 18, 28, 0.82)
+  );
+}
 .academy-video-play,
-.academy-video-load { position: relative; z-index: 1; }
+.academy-video-load {
+  position: relative;
+  z-index: 1;
+}
 .academy-video-play {
   display: grid;
   place-items: center;
@@ -2266,6 +2330,168 @@ a.chapter-lesson:hover {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* ------------------------------------------- member business listings -- */
+
+.member-businesses-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: start;
+}
+.member-businesses-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+.member-businesses-heading h2,
+.business-listing-form-wrap h2 {
+  margin: 0.35rem 0 0.9rem;
+}
+.member-business-list {
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+}
+.member-business-list > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.member-business-list h3 {
+  margin: 0.55rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+.member-business-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.business-status {
+  display: inline-flex;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-600);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.business-status--published {
+  background: #e8f5eb;
+  color: #21633a;
+}
+.business-status--changes_requested,
+.business-status--rejected {
+  background: #fff0f2;
+  color: var(--pink-700);
+}
+.business-review-note {
+  margin-top: 0.6rem !important;
+  padding: 0.65rem 0.75rem;
+  border-left: 3px solid var(--pink-600);
+  background: var(--blush);
+}
+.business-listing-form-wrap {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.business-listing-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.business-listing-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--ink-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.business-listing-form input,
+.business-listing-form select,
+.business-listing-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink-800);
+  font: inherit;
+  font-weight: 400;
+}
+.business-listing-form textarea {
+  resize: vertical;
+}
+.business-listing-form input[aria-invalid="true"],
+.business-listing-form textarea[aria-invalid="true"] {
+  border-color: var(--pink-600);
+}
+.business-listing-form label > span:not(.business-status) {
+  color: var(--pink-700);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.business-form-wide {
+  grid-column: 1 / -1;
+}
+.business-listing-form .business-consent {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-weight: 500;
+}
+.business-listing-form .business-consent input {
+  width: 18px;
+  min-height: 18px;
+  margin-top: 0.18rem;
+  flex-shrink: 0;
+}
+.business-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (max-width: 900px) {
+  .member-businesses-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .member-businesses-heading,
+  .member-business-list > li {
+    flex-direction: column;
+  }
+  .business-listing-form {
+    grid-template-columns: 1fr;
+  }
+  .business-form-wide {
+    grid-column: auto;
+  }
+  .business-form-actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
 }
 
 .academy-cohort-totals {
@@ -3381,13 +3607,29 @@ a.chapter-lesson:hover {
   }
 }
 
-
 @media (max-width: 700px) {
-  .academy-study-guide-head { grid-template-columns: 1fr; gap: 0.65rem; margin-bottom: 1rem; }
-  .academy-study-guide-steps { grid-template-columns: 1fr; gap: 0.55rem; }
-  .academy-study-guide-steps li { padding: 0.75rem; }
-  .chapter-card-toggle { gap: 0.65rem; }
-  .chapter-card-meta { gap: 0.4rem; }
-  .chapter-card-time { display: none; }
-  .lesson-study-rhythm { padding: 0.9rem; }
+  .academy-study-guide-head {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+  .academy-study-guide-steps {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  .academy-study-guide-steps li {
+    padding: 0.75rem;
+  }
+  .chapter-card-toggle {
+    gap: 0.65rem;
+  }
+  .chapter-card-meta {
+    gap: 0.4rem;
+  }
+  .chapter-card-time {
+    display: none;
+  }
+  .lesson-study-rhythm {
+    padding: 0.9rem;
+  }
 }

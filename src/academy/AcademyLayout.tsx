@@ -33,6 +33,7 @@ export default function AcademyLayout() {
           <nav aria-label="Academy">
             <Link to="/membership/academy">My learning</Link>
             <Link to="/membership/academy/search">Search</Link>
+            <Link to="/membership/businesses">My business</Link>
             <Link to="/leadership">Club leadership</Link>
             <Link to="/membership">Club website</Link>
           </nav>
