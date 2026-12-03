@@ -84,7 +84,9 @@ export function render(path: string) {
       : undefined) ??
     "Community service, professional development and fellowship with the Rotaract Club of Menengai in Nakuru, Kenya.";
   const canonical = `https://rotaractmenengai.org${path === "/" ? "/" : path}`;
-  const photos = event?.images ?? [];
+  const photos = event
+    ? [...event.images, ...(event.giving ? [event.giving.poster] : [])]
+    : [];
   const image =
     photos[0]?.src ?? event?.image ?? "/images/branding/social-card.png";
   const shareImage = {

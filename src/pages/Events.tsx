@@ -9,6 +9,7 @@ import { ArrowUpRight, Maximize2 } from "lucide-react";
 import NotFoundPage from "./NotFound";
 import { Gallery } from "../components/Gallery";
 import { MedicalCampDetail } from "./MedicalCampDetail";
+import { TrfGivingFeature } from "../components/TrfGivingFeature";
 export default function EventsPage() {
   const [view, setView] = useState<"upcoming" | "past">(() =>
     initialEventView(PUBLIC_EVENTS),
@@ -25,6 +26,9 @@ export default function EventsPage() {
       ? b.date.localeCompare(a.date)
       : a.date.localeCompare(b.date),
   );
+  const foundationDinner = PUBLIC_EVENTS.find(
+    (event) => event.slug === "district-9215-foundation-dinner-2026",
+  );
   return (
     <>
       <PageMeta
@@ -36,6 +40,9 @@ export default function EventsPage() {
         title="What happened, and when."
         lead="The record of club life — fellowships, distributions, school visits and camps, each with its own photographs. The programmes behind them live on Projects."
       />
+      {foundationDinner ? (
+        <TrfGivingFeature event={foundationDinner} variant="events" />
+      ) : null}
       <section className="section">
         <div className="container">
           <FellowshipVisit />
@@ -314,6 +321,7 @@ export function EventDetail() {
             </p>
           ) : null}
         </div>
+        <TrfGivingFeature event={event} variant="event" />
         {event.images.length > 1 ? (
           <div className="container">
             <div className="event-gallery-block">

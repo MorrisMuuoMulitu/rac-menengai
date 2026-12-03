@@ -4,9 +4,18 @@ import { PageMeta, ButtonLink } from "../components/ui";
 import { PUBLIC_EVENTS, dateLabel } from "../content";
 import { LOGO_PARTNERS } from "../data";
 import HeroGallery from "../components/HeroGallery";
+import { TrfGivingFeature } from "../components/TrfGivingFeature";
 
 /** Current club photographs link to their event records. */
 const HERO_LEAD = [
+  {
+    title: "The Heart of Rotary",
+    src: "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-stage-group.webp",
+    srcSet:
+      "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-stage-group-560.webp 560w, /images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-stage-group.webp 1280w",
+    alt: "Menengai members with District 9215 leaders on stage at the Foundation Dinner 2026",
+    href: "/events/district-9215-foundation-dinner-2026",
+  },
   {
     title: "Nakuru Free Medical Outreach",
     src: "/images/events/medical-camp-2026/medical-camp-2026-group-photo.webp",
@@ -94,6 +103,9 @@ const latestEvents = [...PUBLIC_EVENTS]
   .filter((e) => e.status === "completed" && e.images.length > 0)
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 3);
+const foundationDinner = PUBLIC_EVENTS.find(
+  (event) => event.slug === "district-9215-foundation-dinner-2026",
+);
 
 /** The next scheduled occasion, used for the homepage callout. */
 const nextEvent = [...PUBLIC_EVENTS]
@@ -424,6 +436,9 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+      {foundationDinner ? (
+        <TrfGivingFeature event={foundationDinner} variant="home" />
+      ) : null}
       <section className="section home-network">
         <div className="container network-grid">
           <div>

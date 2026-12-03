@@ -1,6 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { PUBLIC_EVENTS, PUBLIC_ACCOUNTS } from "../content";
-import { DISTRICT, LEADERS, MEMBERSHIP, PARTNERS, contactConfig } from "../data";
+import {
+  DISTRICT,
+  LEADERS,
+  MEMBERSHIP,
+  PARTNERS,
+  contactConfig,
+} from "../data";
 describe("public content boundaries", () => {
   it("requires approval for event publication", () => {
     expect(
@@ -95,9 +101,17 @@ describe("public content boundaries", () => {
     expect(dinner?.date).toBe("2026-11-21");
     expect(dinner?.location).toBe("Trademark Hotel, Nairobi, Kenya");
     expect(dinner?.images).toHaveLength(9);
+    expect(dinner?.giving?.amount).toBe("$100");
+    expect(dinner?.giving?.recognition).toBe("Sustaining Member");
+    expect(dinner?.giving?.donateUrl).toBe("https://my.rotary.org/en/donate");
+    expect(dinner?.giving?.poster.src).toBe(
+      "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-trf-sustaining-member.webp",
+    );
     expect(dinner?.story?.join(" ")).toContain(
       "pinned by the District Governor for being a sustainable member",
     );
-    expect(dinner?.sourceUrl).toBe("https://rotary9215.org/page/trf-dinner-2026");
+    expect(dinner?.sourceUrl).toBe(
+      "https://rotary9215.org/page/trf-dinner-2026",
+    );
   });
 });

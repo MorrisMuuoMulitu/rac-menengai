@@ -38,6 +38,16 @@ export interface EventReport {
   preparedBy: string;
   publishedDate: string;
 }
+export interface EventGiving {
+  eyebrow: string;
+  title: string;
+  description: string;
+  amount: string;
+  recognition: string;
+  donor: string;
+  donateUrl: string;
+  poster: StoryPhoto;
+}
 export interface PublicEvent {
   slug: string;
   title: string;
@@ -62,6 +72,7 @@ export interface PublicEvent {
   services?: EventService[];
   video?: EventVideo;
   report?: EventReport;
+  giving?: EventGiving;
 }
 export interface PublicAccount {
   platform: string;

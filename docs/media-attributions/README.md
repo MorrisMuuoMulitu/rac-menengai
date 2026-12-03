@@ -93,6 +93,10 @@ group, President Wanjiku Nguru's pinning and the club's table and arrival photog
 published uncropped as WebP at a maximum 1280 px long edge with a 560 px thumbnail. The originals
 remain in the two supplied folders under Downloads. No photographer credit was supplied.
 
+TRF Sustaining Member poster: the club-supplied $100 donation poster was received on 3 December 2026. It is published as a separate fundraising feature at 1080 px plus a 560 px thumbnail. The
+poster states that President Wanjiku Nguru has donated at least $100 and directs donations to
+`https://my.rotary.org/en/donate`; the site uses the same official donation link.
+
 ### Naming convention
 
 Event photographs are named `<event>-<year>-<subject>.webp` with a `-560` thumbnail suffix, e.g.
@@ -118,6 +122,7 @@ not a project dependency. Re-encoding to WebP drops **all EXIF**, so capture tim
 location never travel with the published files.
 
 Fonts fetched from Google’s font CDN:
+
 - Barlow Condensed 700: https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2_3E.ttf
 - Manrope 400: https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf
 - Manrope 700: https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4aE-_F.ttf

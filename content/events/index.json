@@ -90,6 +90,23 @@
       }
     ],
     "registrationUrl": null,
+    "giving": {
+      "eyebrow": "TRF Giving Gang",
+      "title": "A $100 pledge to The Rotary Foundation",
+      "description": "President Wanjiku Nguru has donated at least $100 to The Rotary Foundation, joining the TRF Giving Gang as a Sustaining Member. Her gift supports the Foundation’s work in clean water, maternal healthcare, education and local economic empowerment.",
+      "amount": "$100",
+      "recognition": "Sustaining Member",
+      "donor": "Wanjiku Nguru",
+      "donateUrl": "https://my.rotary.org/en/donate",
+      "poster": {
+        "src": "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-trf-sustaining-member.webp",
+        "thumb": "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-trf-sustaining-member-560.webp",
+        "alt": "Poster celebrating President Wanjiku Nguru as a TRF Giving Gang Sustaining Member after donating at least $100",
+        "srcSet": "/images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-trf-sustaining-member-560.webp 560w, /images/events/district-9215-foundation-dinner-2026/foundation-dinner-2026-trf-sustaining-member.webp 1080w",
+        "width": 1080,
+        "height": 1080
+      }
+    },
     "story": [
       "On 21 November 2026, members of the Rotaract Club of Menengai attended the Rotary District 9215 Annual Foundation Dinner at Trademark Hotel, Nairobi. The evening brought Rotarians, Rotaractors, partners and guests together under the theme The Heart of Rotary.",
       "The programme centred on fellowship and renewal, reconnecting members with Rotary’s values and the work supported through The Rotary Foundation. It also marked District 9215’s new chapter through Shades of Sunrise, built on the legacy of District 9212.",
