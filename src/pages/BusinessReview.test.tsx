@@ -1,10 +1,42 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import type { AdminBusinessListing } from "../../shared/member-businesses";
-import { BusinessReviewView } from "./BusinessReview";
+import BusinessReviewPage, { BusinessReviewView } from "./BusinessReview";
+
+const api = vi.hoisted(() => ({
+  load: vi.fn(),
+  review: vi.fn(),
+  account: {
+    ready: true,
+    available: true,
+    signedIn: true,
+    name: "Club Admin",
+    email: "admin@example.com",
+    token: async () => "isolated-test-token",
+    signOut: null,
+  },
+}));
+
+vi.mock("../academy/account", () => ({ useAccount: () => api.account }));
+vi.mock("../lib/businesses", () => ({
+  BusinessError: class BusinessError extends Error {
+    status: number;
+    constructor(message: string, status: number) {
+      super(message);
+      this.status = status;
+    }
+  },
+  loadBusinessReviewQueue: api.load,
+  reviewBusinessListing: api.review,
+}));
 
 afterEach(cleanup);
+beforeEach(() => {
+  api.load.mockReset();
+  api.review.mockReset();
+});
 
 const listing: AdminBusinessListing = {
   id: "listing-1",
@@ -78,5 +110,17 @@ describe("business review queue", () => {
       "rejected",
       "Please use the official business contact address.",
     );
+  });
+
+  it("shows a visible error when the review queue cannot load", async () => {
+    api.load.mockRejectedValue(new Error("offline"));
+    render(
+      <MemoryRouter>
+        <BusinessReviewPage />
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByText("We could not load the business review queue."),
+    ).toBeTruthy();
   });
 });

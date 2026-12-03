@@ -74,7 +74,7 @@ export function MemberBusinessesView({
   onSave: (
     id: string | null,
     input: BusinessListingInput,
-  ) => Promise<void> | void;
+  ) => Promise<boolean> | boolean;
 }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<BusinessListingInput>(EMPTY_FORM);
@@ -112,8 +112,14 @@ export function MemberBusinessesView({
       return;
     }
     setLocalError("");
-    await onSave(editingId, form);
-    reset();
+    try {
+      const saved = await onSave(editingId, form);
+      if (saved) reset();
+    } catch {
+      setLocalError(
+        "Your business listing did not save. Your details are still here.",
+      );
+    }
   }
 
   return (
@@ -383,12 +389,14 @@ export default function MemberBusinessesPage() {
     try {
       await saveBusinessListing(await account.token(), id, input);
       await load();
+      return true;
     } catch (cause) {
       setError(
         cause instanceof BusinessError
           ? cause.message
           : "Your business listing did not save.",
       );
+      return false;
     } finally {
       setBusy(false);
     }
@@ -424,6 +432,11 @@ export default function MemberBusinessesPage() {
                 <Link to="/membership/sign-in">Sign in</Link>
               </span>
             </div>
+          ) : null}
+          {status === "error" ? (
+            <p className="academy-notice error" role="alert">
+              <ShieldAlert size={18} aria-hidden="true" /> {error}
+            </p>
           ) : null}
           {status === "ready" ? (
             <MemberBusinessesView

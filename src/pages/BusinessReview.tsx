@@ -267,6 +267,11 @@ export default function BusinessReviewPage() {
               </span>
             </div>
           ) : null}
+          {status === "error" ? (
+            <p className="academy-notice error" role="alert">
+              <ShieldAlert size={18} aria-hidden="true" /> {error}
+            </p>
+          ) : null}
           {status === "ready" ? (
             <BusinessReviewView
               listings={listings}

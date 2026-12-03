@@ -1,10 +1,48 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import type { BusinessListing } from "../../shared/member-businesses";
-import { MemberBusinessesView } from "./MemberBusinesses";
+import MemberBusinessesPage, { MemberBusinessesView } from "./MemberBusinesses";
+
+const api = vi.hoisted(() => ({
+  load: vi.fn(),
+  save: vi.fn(),
+  account: {
+    ready: true,
+    available: true,
+    signedIn: true,
+    name: "Business Owner",
+    email: "owner@example.com",
+    token: async () => "isolated-test-token",
+    signOut: null,
+  },
+}));
+
+vi.mock("../academy/account", () => ({ useAccount: () => api.account }));
+vi.mock("../lib/businesses", () => ({
+  BusinessError: class BusinessError extends Error {
+    status: number;
+    constructor(message: string, status: number) {
+      super(message);
+      this.status = status;
+    }
+  },
+  loadMyBusinesses: api.load,
+  saveBusinessListing: api.save,
+}));
 
 afterEach(cleanup);
+beforeEach(() => {
+  api.load.mockReset();
+  api.save.mockReset();
+});
 
 const published: BusinessListing = {
   id: "listing-1",
@@ -66,6 +104,41 @@ describe("member business dashboard", () => {
     expect(screen.getByText("Changes requested")).toBeTruthy();
     expect(
       screen.getByText("Please explain the services more clearly."),
+    ).toBeTruthy();
+  });
+
+  it("keeps the member's form open when a save fails", async () => {
+    const onSave = vi.fn().mockRejectedValue(new Error("save failed"));
+    render(
+      <MemberBusinessesView
+        listings={[published]}
+        busy={false}
+        error=""
+        onSave={onSave}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByLabelText("Business name"), {
+      target: { value: "Menengai Studio Updated" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Save and send for review" }),
+    );
+    await waitFor(() => expect(onSave).toHaveBeenCalled());
+    expect(
+      (screen.getByLabelText("Business name") as HTMLInputElement).value,
+    ).toBe("Menengai Studio Updated");
+  });
+
+  it("shows a visible error when the member's listings cannot load", async () => {
+    api.load.mockRejectedValue(new Error("offline"));
+    render(
+      <MemoryRouter>
+        <MemberBusinessesPage />
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByText("We could not load your business listings."),
     ).toBeTruthy();
   });
 });
