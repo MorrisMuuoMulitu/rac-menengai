@@ -66,38 +66,15 @@ const HERO_LEAD = [
   },
 ];
 
-const HERO_STRIP = [
-  {
-    src: "/images/events/mother-pack-bondeni-2026/bondeni-2026-group-outside.webp",
-    alt: "The club outside Bondeni Maternity Hospital",
-    href: "/events/mother-pack-bondeni-july-2026",
-  },
-  {
-    src: "/images/events/mazingira-day-pangani-2026/mazingira-2026-planting-a-seedling.webp",
-    alt: "A learner plants a seedling on Mazingira Day",
-    href: "/events/mazingira-day-pangani-2026",
-  },
-  {
-    src: "/images/events/pangani-art-day-2026/pangani-art-day-2026-artwork-colourful.webp",
-    alt: "A drawing made by a learner at the art day",
-    href: "/events/art-day-pangani-2026",
-  },
-  {
-    src: "/images/events/installation-2026/installation-2026-badge-pinned.webp",
-    alt: "A badge is pinned during the Presidential Installation",
-    href: "/events/presidential-installation-june-2026",
-  },
-  {
-    src: "/images/events/mother-pack-kabatini-2026/kabatini-2026-menengai-and-bahati-banners.webp",
-    alt: "Both clubs' banners at the Kabatini distribution",
-    href: "/events/mother-pack-kabatini-august-2026",
-  },
-  {
-    src: "/images/events/mazingira-day-pangani-2026/mazingira-2026-planting-together.webp",
-    alt: "A member and a learner planting a seedling together",
-    href: "/events/mazingira-day-pangani-2026",
-  },
-];
+const CLUB_PICTURES = [...PUBLIC_EVENTS]
+  .filter((event) => event.status === "completed" && event.images.length > 0)
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((event) => ({
+    src: event.images[0].thumb || event.images[0].src,
+    alt: event.images[0].alt,
+    href: `/events/${event.slug}`,
+    title: event.title,
+  }));
 
 const latestEvents = [...PUBLIC_EVENTS]
   .filter((e) => e.status === "completed" && e.images.length > 0)
@@ -214,28 +191,19 @@ export default function HomePage() {
             </Link>
           </div>
           <ul className="camera-rail">
-            {HERO_STRIP.map((photo, index) => (
+            {CLUB_PICTURES.map((photo) => (
               <li key={photo.src}>
                 <Link to={photo.href}>
                   <img
-                    src={photo.src.replace(".webp", "-720.webp")}
+                    src={photo.src}
                     alt={photo.alt}
-                    width="720"
-                    height="540"
+                    width="560"
+                    height="420"
                     loading="lazy"
                     decoding="async"
                   />
                   <span>
-                    {
-                      [
-                        "Mother packs at Bondeni",
-                        "Mazingira Day",
-                        "Art at Pangani",
-                        "Installation day",
-                        "Menengai & Bahati",
-                        "Planting together",
-                      ][index]
-                    }
+                    {photo.title}
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </span>
                 </Link>
