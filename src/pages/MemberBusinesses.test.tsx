@@ -140,5 +140,11 @@ describe("member business dashboard", () => {
     expect(
       await screen.findByText("We could not load your business listings."),
     ).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", { name: "Back to the business directory" })
+        .getAttribute("href"),
+    ).toBe("/businesses");
+    expect(screen.queryByText(/Back to the academy/i)).toBeNull();
   });
 });

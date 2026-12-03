@@ -58,7 +58,7 @@ describe("public business directory", () => {
 
   it("keeps the directory empty when no listing is published", () => {
     renderView([]);
-    expect(screen.getByText(/no approved member businesses yet/i)).toBeTruthy();
+    expect(screen.getByText(/no approved businesses yet/i)).toBeTruthy();
   });
 
   it("filters by category and searches business copy", () => {
@@ -72,7 +72,7 @@ describe("public business directory", () => {
     fireEvent.change(screen.getByLabelText("Filter by category"), {
       target: { value: "All categories" },
     });
-    fireEvent.change(screen.getByLabelText("Search member businesses"), {
+    fireEvent.change(screen.getByLabelText("Search businesses"), {
       target: { value: "video" },
     });
     expect(screen.getByText("Menengai Studio")).toBeTruthy();
