@@ -90,6 +90,7 @@ describe("Content-Security-Policy", () => {
     expect(directive("connect-src")).toContain(
       "https://blob.vercel-storage.com",
     );
+    expect(directive("connect-src")).toContain("https://vercel.com");
     expect(
       config.routes.find((route) => route.headers?.["Permissions-Policy"])
         ?.headers?.["Permissions-Policy"],
