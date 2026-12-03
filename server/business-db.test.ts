@@ -133,6 +133,8 @@ describe("business repository SQL", () => {
     expect(result).toMatchObject({
       status: "published",
       publishedAt: "2026-12-03T11:00:00.000Z",
+      ownerName: "Private Member",
+      ownerEmail: "member@example.com",
     });
   });
 

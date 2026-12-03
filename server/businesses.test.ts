@@ -9,6 +9,7 @@ import type {
 } from "../shared/member-businesses.js";
 import type { BusinessOwner, BusinessRepository } from "./business-db.js";
 import { createBusinessHandler } from "./businesses.js";
+import type { EmailMessage, EmailSender } from "./email.js";
 
 const owner: Actor = {
   userId: "user_owner",
@@ -124,7 +125,7 @@ class MemoryRepository implements BusinessRepository {
     status: "published" | "changes_requested" | "rejected",
     note: string,
     _reviewerEmail: string,
-  ): Promise<BusinessListing | null> {
+  ): Promise<AdminBusinessListing | null> {
     const row = this.rows.find((item) => item.id === id);
     if (!row) return null;
     Object.assign(row, {
@@ -133,7 +134,11 @@ class MemoryRepository implements BusinessRepository {
       publishedAt: status === "published" ? new Date().toISOString() : null,
       updatedAt: new Date().toISOString(),
     });
-    return row;
+    return {
+      ...row,
+      ownerName: row.owner.displayName,
+      ownerEmail: row.owner.email,
+    };
   }
 }
 
@@ -173,14 +178,26 @@ function call(
 describe("business API", () => {
   let repository: MemoryRepository;
   let handler: ReturnType<typeof createBusinessHandler>;
+  let sent: EmailMessage[];
+  let sendEmail: EmailSender;
 
   beforeEach(() => {
     repository = new MemoryRepository();
+    sent = [];
+    sendEmail = async (message) => {
+      sent.push(message);
+      return { id: `email-${sent.length}` };
+    };
     handler = createBusinessHandler(
-      {},
+      {
+        SITE_ORIGIN: "https://rotaractmenengai.org",
+        ACADEMY_NOTIFICATION_EMAILS:
+          "morrismulitu@gmail.com,menengairc@gmail.com",
+      },
       {
         repository,
         resolveActor: async () => null,
+        sendEmail,
       },
     );
   });
@@ -269,6 +286,132 @@ describe("business API", () => {
       businessName: "Menengai Studio 4",
     });
     expect(fourth.status).toBe(422);
+  });
+
+  it("notifies the owner and both admins when a listing is submitted", async () => {
+    const saved = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      ...input,
+    });
+    expect(saved.status).toBe(200);
+    expect(sent).toHaveLength(2);
+    expect(sent[0]).toMatchObject({
+      to: ["owner@example.com"],
+      subject: "Rotaract Club of Menengai: business listing received",
+    });
+    expect(sent[0].text).toContain("awaiting club review");
+    expect(sent[1]).toMatchObject({
+      to: ["morrismulitu@gmail.com", "menengairc@gmail.com"],
+      replyTo: "owner@example.com",
+    });
+    expect(sent[1].text).toContain(
+      "https://rotaractmenengai.org/membership/admin?section=businesses",
+    );
+    expect(sent[1].idempotencyKey).toContain("business-created-admin");
+  });
+
+  it("returns an edited listing to review and alerts the owner and admins", async () => {
+    const saved = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      ...input,
+    });
+    const listing = (saved.body as { listing: BusinessListing }).listing;
+    sent = [];
+
+    const edited = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      id: listing.id,
+      ...input,
+      tagline: "Updated photography and visual storytelling in Nakuru.",
+    });
+
+    expect(edited.status).toBe(200);
+    expect(repository.rows[0]).toMatchObject({
+      status: "pending",
+      tagline: "Updated photography and visual storytelling in Nakuru.",
+    });
+    expect(sent).toHaveLength(2);
+    expect(sent[0].subject).toContain("business listing updated");
+    expect(sent[1].text).toContain("Updated listing awaiting review");
+  });
+
+  it("notifies the owner and admins when a listing is approved", async () => {
+    const saved = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      ...input,
+    });
+    const listing = (saved.body as { listing: BusinessListing }).listing;
+    sent = [];
+
+    const reviewed = await call(handler, "POST", "/api/businesses", admin, {
+      action: "review",
+      id: listing.id,
+      status: "published",
+      note: "Approved for the public directory.",
+    });
+
+    expect(reviewed.status).toBe(200);
+    expect(sent).toHaveLength(2);
+    expect(sent[0]).toMatchObject({
+      to: ["owner@example.com"],
+      subject: "Rotaract Club of Menengai: Menengai Studio — approved",
+    });
+    expect(sent[0].text).toContain("now visible");
+    expect(sent[1].to).toEqual([
+      "morrismulitu@gmail.com",
+      "menengairc@gmail.com",
+      "admin@example.com",
+    ]);
+    expect(sent[1].text).toContain("approved and published");
+  });
+
+  it("sends the review note to the owner when changes are requested", async () => {
+    const saved = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      ...input,
+    });
+    const listing = (saved.body as { listing: BusinessListing }).listing;
+    sent = [];
+
+    const reviewed = await call(handler, "POST", "/api/businesses", admin, {
+      action: "review",
+      id: listing.id,
+      status: "changes_requested",
+      note: "Please add a clearer description of your main service.",
+    });
+
+    expect(reviewed.status).toBe(200);
+    expect(sent).toHaveLength(2);
+    expect(sent[0].text).toContain(
+      "Please add a clearer description of your main service.",
+    );
+    expect(sent[0].subject).toContain("changes requested");
+    expect(sent[1].text).toContain("returned for changes");
+  });
+
+  it("keeps a saved listing successful when email delivery fails", async () => {
+    sendEmail = async () => {
+      throw new Error("provider unavailable");
+    };
+    handler = createBusinessHandler(
+      {
+        ACADEMY_NOTIFICATION_EMAILS:
+          "morrismulitu@gmail.com,menengairc@gmail.com",
+      },
+      {
+        repository,
+        resolveActor: async () => null,
+        sendEmail,
+      },
+    );
+
+    const saved = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      ...input,
+    });
+
+    expect(saved.status).toBe(200);
+    expect(repository.rows).toHaveLength(1);
   });
 
   it("keeps member and review reads closed to the wrong caller", async () => {

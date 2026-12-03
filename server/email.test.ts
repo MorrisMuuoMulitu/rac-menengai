@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   applicationEmail,
+  businessDecisionAdminEmail,
+  businessDecisionOwnerEmail,
+  businessSubmissionAdminEmail,
+  businessSubmissionOwnerEmail,
   contactEnquiryEmail,
   createResendEmailSender,
   learnerDeletionAdminEmail,
@@ -94,6 +98,56 @@ describe("academy email", () => {
     expect(learner.html).toContain("Sign-in account");
     expect(admin.html).toContain("Learner record deleted");
     expect(admin.html).toContain("Progress, attempts, notes and application");
+  });
+
+  it("uses the branded shell for business owner and admin updates", () => {
+    const business = {
+      businessName: "Menengai Studio",
+      category: "Creative services",
+      location: "Nakuru, Kenya",
+      ownerName: "Amina Wanjiru",
+      ownerEmail: "amina@example.com",
+    };
+    const submission = businessSubmissionOwnerEmail({
+      business,
+      created: true,
+      portalUrl: "https://rotaractmenengai.org/businesses/manage",
+    });
+    const adminSubmission = businessSubmissionAdminEmail({
+      business,
+      created: true,
+      reviewUrl:
+        "https://rotaractmenengai.org/membership/admin?section=businesses",
+    });
+    const decision = businessDecisionOwnerEmail({
+      business,
+      status: "changes_requested",
+      note: "Please describe the service area more clearly.",
+      portalUrl: "https://rotaractmenengai.org/businesses/manage",
+    });
+    const adminDecision = businessDecisionAdminEmail({
+      business,
+      status: "changes_requested",
+      note: "Please describe the service area more clearly.",
+      reviewerEmail: "admin@example.com",
+    });
+
+    for (const message of [
+      submission,
+      adminSubmission,
+      decision,
+      adminDecision,
+    ]) {
+      expect(message.html).toContain("Rotaract Club of Menengai");
+      expect(message.html).toContain(
+        "images/branding/email-rotaract-menengai-lockup.png",
+      );
+    }
+    expect(adminSubmission.text).toContain("amina@example.com");
+    expect(decision.text).toContain(
+      "Please describe the service area more clearly.",
+    );
+    expect(adminDecision.text).toContain("returned for changes");
   });
 
   it("is unavailable when the provider key is missing", () => {

@@ -6,6 +6,7 @@ import {
   type BusinessRepository,
 } from "../server/business-db.js";
 import { createBusinessHandler } from "../server/businesses.js";
+import { createResendEmailSender } from "../server/email.js";
 
 let repository: BusinessRepository | null = null;
 let handler: ReturnType<typeof createBusinessHandler> | null = null;
@@ -25,6 +26,7 @@ function build() {
   handler = createBusinessHandler(process.env, {
     repository,
     resolveActor: createActorResolver(process.env),
+    sendEmail: createResendEmailSender(process.env),
   });
   return handler;
 }

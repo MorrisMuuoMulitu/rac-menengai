@@ -37,7 +37,7 @@ export interface BusinessRepository {
     status: "published" | "changes_requested" | "rejected",
     note: string,
     reviewerEmail: string,
-  ): Promise<BusinessListing | null>;
+  ): Promise<AdminBusinessListing | null>;
 }
 
 interface Database {
@@ -303,7 +303,7 @@ export function createBusinessRepository(
         returning *`,
         [clubId, id, status, note, reviewerEmail],
       );
-      return rows[0] ? toBusinessListing(rows[0]) : null;
+      return rows[0] ? toAdminBusinessListing(rows[0]) : null;
     },
   };
 }

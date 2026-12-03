@@ -1,5 +1,22 @@
-import type { Actor, ActorResolver, AuthRequest } from "./academy-auth.js";
+import {
+  reviewerAllowlist,
+  type Actor,
+  type ActorResolver,
+  type AuthRequest,
+} from "./academy-auth.js";
+import type {
+  AdminBusinessListing,
+  BusinessListing,
+} from "../shared/member-businesses.js";
 import type { BusinessRepository } from "./business-db.js";
+import {
+  businessDecisionAdminEmail,
+  businessDecisionOwnerEmail,
+  businessSubmissionAdminEmail,
+  businessSubmissionOwnerEmail,
+  type EmailMessage,
+  type EmailSender,
+} from "./email.js";
 import {
   validateBusinessListing,
   type BusinessListingInput,
@@ -14,14 +31,63 @@ interface Response {
 interface Dependencies {
   repository: BusinessRepository;
   resolveActor: ActorResolver;
+  sendEmail?: EmailSender | null;
 }
 
 const CLUB_ID = "menengai";
+const CLUB_ORIGIN = "https://rotaractmenengai.org";
+const DEFAULT_NOTIFICATION_RECIPIENTS = [
+  "morrismulitu@gmail.com",
+  "menengairc@gmail.com",
+];
 const REVIEW_STATUSES = new Set([
   "published",
   "changes_requested",
   "rejected",
 ] as const);
+
+function notificationRecipients(
+  env: Record<string, string | undefined>,
+): string[] {
+  const configured = [
+    ...reviewerAllowlist(
+      env.BUSINESS_NOTIFICATION_EMAILS ??
+        env.ACADEMY_NOTIFICATION_EMAILS ??
+        env.ACADEMY_REVIEWER_EMAILS,
+    ),
+  ];
+  return configured.length ? configured : DEFAULT_NOTIFICATION_RECIPIENTS;
+}
+
+function uniqueEmails(values: Array<string | null | undefined>): string[] {
+  return [
+    ...new Set(
+      values
+        .filter((value): value is string => Boolean(value))
+        .map((value) => value.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  ];
+}
+
+async function deliverEmails(
+  sendEmail: EmailSender | null | undefined,
+  messages: EmailMessage[],
+) {
+  if (!sendEmail) return;
+  const results = await Promise.allSettled(
+    messages.map((message) => sendEmail(message)),
+  );
+  for (const result of results) {
+    if (result.status === "rejected")
+      console.error(
+        "[businesses] email delivery failed:",
+        result.reason instanceof Error
+          ? result.reason.message
+          : String(result.reason),
+      );
+  }
+}
 
 function bodyInput(body: Record<string, unknown>): BusinessListingInput {
   return {
@@ -41,9 +107,93 @@ function bodyInput(body: Record<string, unknown>): BusinessListingInput {
 }
 
 export function createBusinessHandler(
-  _env: Record<string, string | undefined>,
+  env: Record<string, string | undefined>,
   dependencies: Dependencies,
 ) {
+  const origin = env.SITE_ORIGIN ?? CLUB_ORIGIN;
+  const reviewRecipients = notificationRecipients(env);
+
+  async function notifySubmission(
+    actor: Actor,
+    listing: BusinessListing,
+    created: boolean,
+  ) {
+    const business = {
+      businessName: listing.businessName,
+      category: listing.category,
+      location: listing.location,
+      ownerName: actor.displayName,
+      ownerEmail: actor.email,
+    };
+    const messages: EmailMessage[] = [];
+    if (actor.email) {
+      messages.push({
+        to: [actor.email],
+        ...businessSubmissionOwnerEmail({
+          business,
+          created,
+          portalUrl: `${origin}/businesses/manage`,
+        }),
+        idempotencyKey: `business-${created ? "created" : "updated"}-owner-${listing.id}-${listing.updatedAt}`,
+      });
+    }
+    if (reviewRecipients.length) {
+      messages.push({
+        to: reviewRecipients,
+        ...businessSubmissionAdminEmail({
+          business,
+          created,
+          reviewUrl: `${origin}/membership/admin?section=businesses`,
+        }),
+        replyTo: actor.email ?? undefined,
+        idempotencyKey: `business-${created ? "created" : "updated"}-admin-${listing.id}-${listing.updatedAt}`,
+      });
+    }
+    await deliverEmails(dependencies.sendEmail, messages);
+  }
+
+  async function notifyDecision(actor: Actor, listing: AdminBusinessListing) {
+    const business = {
+      businessName: listing.businessName,
+      category: listing.category,
+      location: listing.location,
+      ownerName: listing.ownerName,
+      ownerEmail: listing.ownerEmail,
+    };
+    const messages: EmailMessage[] = [];
+    if (listing.ownerEmail) {
+      messages.push({
+        to: [listing.ownerEmail],
+        ...businessDecisionOwnerEmail({
+          business,
+          status: listing.status as
+            "published" | "changes_requested" | "rejected",
+          note: listing.reviewNote ?? "",
+          portalUrl:
+            listing.status === "published"
+              ? `${origin}/businesses`
+              : `${origin}/businesses/manage`,
+        }),
+        idempotencyKey: `business-${listing.status}-owner-${listing.id}-${listing.updatedAt}`,
+      });
+    }
+    const adminRecipients = uniqueEmails([...reviewRecipients, actor.email]);
+    if (adminRecipients.length) {
+      messages.push({
+        to: adminRecipients,
+        ...businessDecisionAdminEmail({
+          business,
+          status: listing.status as
+            "published" | "changes_requested" | "rejected",
+          note: listing.reviewNote ?? "",
+          reviewerEmail: actor.email ?? actor.userId,
+        }),
+        idempotencyKey: `business-${listing.status}-admin-${listing.id}-${listing.updatedAt}`,
+      });
+    }
+    await deliverEmails(dependencies.sendEmail, messages);
+  }
+
   return async function handler(
     request: AuthRequest,
     response: Response,
@@ -131,6 +281,7 @@ export function createBusinessHandler(
           id,
           input,
         );
+        if (listing) await notifySubmission(actor, listing, false);
         return listing
           ? response.status(200).json({ listing })
           : response.status(404).json({ error: "Business listing not found." });
@@ -145,6 +296,7 @@ export function createBusinessHandler(
           },
           input,
         );
+        await notifySubmission(actor, listing, true);
         return response.status(200).json({ listing });
       } catch (error) {
         if (
@@ -189,6 +341,7 @@ export function createBusinessHandler(
         note,
         actor.email ?? actor.userId,
       );
+      if (listing) await notifyDecision(actor, listing);
       return listing
         ? response.status(200).json({ listing })
         : response.status(404).json({ error: "Business listing not found." });

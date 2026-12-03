@@ -249,6 +249,191 @@ export function learnerDeletionAdminEmail(input: {
   };
 }
 
+interface BusinessEmailDetails {
+  businessName: string;
+  category: string;
+  location: string;
+  ownerName?: string | null;
+  ownerEmail?: string | null;
+}
+
+export function businessSubmissionOwnerEmail(input: {
+  business: BusinessEmailDetails;
+  created: boolean;
+  portalUrl: string;
+}): Omit<EmailMessage, "to" | "idempotencyKey"> {
+  const action = input.created ? "received" : "updated";
+  return {
+    subject: subjectLine(
+      `Rotaract Club of Menengai: business listing ${action}`,
+    ),
+    text: [
+      "Rotaract Club of Menengai · Member Business Directory",
+      "",
+      `Your listing for ${input.business.businessName} was ${action} and is now awaiting club review.`,
+      "",
+      "It will appear publicly only after an admin approves it.",
+      `Manage the listing: ${input.portalUrl}`,
+    ].join("\n"),
+    html: brandedEmail({
+      eyebrow: "Menengai Business Directory",
+      title: `Listing ${action}`,
+      lead: `Your listing for ${input.business.businessName} was ${action} successfully and is now with the club for review.`,
+      details: [
+        { label: "Business", value: input.business.businessName },
+        { label: "Category", value: input.business.category },
+        { label: "Location", value: input.business.location },
+        { label: "Status", value: "Awaiting club review" },
+      ],
+      cta: { label: "Manage your listings", href: input.portalUrl },
+      footer:
+        "Your listing will appear in the public directory only after a club admin approves it.",
+    }),
+  };
+}
+
+export function businessSubmissionAdminEmail(input: {
+  business: BusinessEmailDetails;
+  created: boolean;
+  reviewUrl: string;
+}): Omit<EmailMessage, "to" | "idempotencyKey"> {
+  const action = input.created ? "New" : "Updated";
+  const ownerName = input.business.ownerName?.trim() || "Club member";
+  const ownerEmail = input.business.ownerEmail?.trim() || "Not supplied";
+  return {
+    subject: subjectLine(
+      `Rotaract Club of Menengai: ${action.toLowerCase()} business listing — ${input.business.businessName}`,
+    ),
+    text: [
+      "Rotaract Club of Menengai · Business directory review",
+      "",
+      `${action} listing awaiting review.`,
+      "",
+      `Business: ${input.business.businessName}`,
+      `Category: ${input.business.category}`,
+      `Location: ${input.business.location}`,
+      `Submitted by: ${ownerName}`,
+      `Owner email: ${ownerEmail}`,
+      "",
+      `Review the listing: ${input.reviewUrl}`,
+    ].join("\n"),
+    html: brandedEmail({
+      eyebrow: "Business directory · Admin review",
+      title: `${action} listing awaiting review`,
+      lead: `${ownerName} submitted a listing for ${input.business.businessName}.`,
+      details: [
+        { label: "Business", value: input.business.businessName },
+        { label: "Category", value: input.business.category },
+        { label: "Location", value: input.business.location },
+        { label: "Submitted by", value: ownerName },
+        { label: "Owner email", value: ownerEmail },
+      ],
+      cta: { label: "Review business listings", href: input.reviewUrl },
+      footer:
+        "Approve, request changes or reject the listing from the club admin dashboard.",
+    }),
+  };
+}
+
+export function businessDecisionOwnerEmail(input: {
+  business: BusinessEmailDetails;
+  status: "published" | "changes_requested" | "rejected";
+  note: string;
+  portalUrl: string;
+}): Omit<EmailMessage, "to" | "idempotencyKey"> {
+  const title =
+    input.status === "published"
+      ? "Your business listing is live"
+      : input.status === "changes_requested"
+        ? "Your business listing needs a few changes"
+        : "Your business listing was not approved";
+  const lead =
+    input.status === "published"
+      ? `${input.business.businessName} is now visible in the Menengai member business directory.`
+      : input.status === "changes_requested"
+        ? `The club reviewed ${input.business.businessName} and asked for an update before it can be published.`
+        : `The club reviewed ${input.business.businessName} and did not approve it for the public directory.`;
+  return {
+    subject: subjectLine(
+      `Rotaract Club of Menengai: ${input.business.businessName} — ${
+        input.status === "published"
+          ? "approved"
+          : input.status === "changes_requested"
+            ? "changes requested"
+            : "not approved"
+      }`,
+    ),
+    text: [
+      "Rotaract Club of Menengai · Member Business Directory",
+      "",
+      lead,
+      ...(input.note ? ["", `Admin note: ${input.note}`] : []),
+      "",
+      `View your listings: ${input.portalUrl}`,
+    ].join("\n"),
+    html: brandedEmail({
+      eyebrow: "Menengai Business Directory",
+      title,
+      lead,
+      details: [
+        { label: "Business", value: input.business.businessName },
+        { label: "Category", value: input.business.category },
+        { label: "Location", value: input.business.location },
+      ],
+      message: input.note || undefined,
+      cta: {
+        label:
+          input.status === "published"
+            ? "View the public directory"
+            : "Update your listing",
+        href: input.portalUrl,
+      },
+    }),
+  };
+}
+
+export function businessDecisionAdminEmail(input: {
+  business: BusinessEmailDetails;
+  status: "published" | "changes_requested" | "rejected";
+  note: string;
+  reviewerEmail: string;
+}): Omit<EmailMessage, "to" | "idempotencyKey"> {
+  const decision =
+    input.status === "published"
+      ? "approved and published"
+      : input.status === "changes_requested"
+        ? "returned for changes"
+        : "rejected";
+  return {
+    subject: subjectLine(
+      `Rotaract Club of Menengai: business listing ${decision} — ${input.business.businessName}`,
+    ),
+    text: [
+      "Rotaract Club of Menengai · Business directory administration",
+      "",
+      `${input.business.businessName} was ${decision}.`,
+      `Reviewer: ${input.reviewerEmail}`,
+      ...(input.note ? [`Admin note: ${input.note}`] : []),
+    ].join("\n"),
+    html: brandedEmail({
+      eyebrow: "Business directory · Admin record",
+      title: `Listing ${decision}`,
+      lead: `${input.business.businessName} was ${decision}. This confirms the review decision.`,
+      details: [
+        { label: "Business", value: input.business.businessName },
+        { label: "Decision", value: decision },
+        { label: "Reviewer", value: input.reviewerEmail },
+        {
+          label: "Owner",
+          value: input.business.ownerName?.trim() || "Club member",
+        },
+      ],
+      message: input.note || undefined,
+      footer: "This is an automated record of a club admin action.",
+    }),
+  };
+}
+
 export function createResendEmailSender(
   env: Record<string, string | undefined>,
 ): EmailSender | null {
