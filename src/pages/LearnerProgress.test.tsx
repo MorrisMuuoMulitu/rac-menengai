@@ -23,6 +23,7 @@ const api = vi.hoisted(() => ({
     ready: true,
     available: true,
     signedIn: true,
+    id: "user_membership_team",
     name: "Membership team",
     email: "officer@example.com",
     token: async () => "isolated-test-token",

@@ -1,6 +1,7 @@
 declare const process: { env: Record<string, string | undefined> };
 
 import { createActorResolver } from "../server/academy-auth.js";
+import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
 import {
   createPostgresBusinessRepository,
   type BusinessRepository,
@@ -27,6 +28,17 @@ function build() {
     repository,
     resolveActor: createActorResolver(process.env),
     sendEmail: createResendEmailSender(process.env),
+    issueMediaToken: process.env.BLOB_READ_WRITE_TOKEN
+      ? (input) =>
+          generateClientTokenFromReadWriteToken({
+            token: process.env.BLOB_READ_WRITE_TOKEN!,
+            ...input,
+            allowedContentTypes: [input.contentType],
+            addRandomSuffix: true,
+            allowOverwrite: false,
+            cacheControlMaxAge: 31_536_000,
+          })
+      : undefined,
   });
   return handler;
 }

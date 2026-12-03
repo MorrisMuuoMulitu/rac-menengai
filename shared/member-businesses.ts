@@ -15,6 +15,26 @@ export type BusinessCategory = (typeof BUSINESS_CATEGORIES)[number];
 export type BusinessStatus =
   "pending" | "published" | "changes_requested" | "rejected";
 
+export const BUSINESS_MEDIA_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+] as const;
+
+export type BusinessMediaType = (typeof BUSINESS_MEDIA_TYPES)[number];
+
+export interface BusinessMediaItem {
+  kind: "image" | "video";
+  url: string;
+  pathname: string;
+  contentType: BusinessMediaType;
+  alt?: string;
+}
+
 export interface BusinessListingInput {
   businessName: string;
   category: string;
@@ -27,6 +47,7 @@ export interface BusinessListingInput {
   phone: string;
   whatsapp: string;
   contactConsent: boolean;
+  media?: BusinessMediaItem[];
 }
 
 export type BusinessFieldErrors = Partial<
@@ -45,6 +66,7 @@ export interface PublicBusinessListing {
   email: string | null;
   phone: string | null;
   whatsapp: string | null;
+  media: BusinessMediaItem[];
   publishedAt: string | null;
 }
 
@@ -67,7 +89,52 @@ export const BUSINESS_LISTING_LIMITS = {
   services: 800,
   location: 120,
   contact: 300,
+  mediaItems: 6,
+  mediaAlt: 120,
+  imageBytes: 12 * 1024 * 1024,
+  videoBytes: 100 * 1024 * 1024,
 } as const;
+
+const BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
+
+export function businessMediaKind(
+  contentType: string,
+): BusinessMediaItem["kind"] | null {
+  if (contentType.startsWith("image/")) return "image";
+  if (contentType.startsWith("video/")) return "video";
+  return null;
+}
+
+export function businessMediaMaxBytes(contentType: string): number {
+  return businessMediaKind(contentType) === "video"
+    ? BUSINESS_LISTING_LIMITS.videoBytes
+    : BUSINESS_LISTING_LIMITS.imageBytes;
+}
+
+export function validBusinessMediaUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return (
+      url.protocol === "https:" &&
+      (url.hostname.endsWith(BLOB_HOST_SUFFIX) ||
+        url.hostname === "public.blob.vercel-storage.com")
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function validBusinessMediaPath(
+  pathname: string,
+  userId?: string,
+): boolean {
+  const shaped =
+    !pathname.includes("..") &&
+    /^business-media\/[A-Za-z0-9_-]+\/[A-Za-z0-9._-]+$/.test(pathname);
+  return (
+    shaped && (!userId || pathname.startsWith(`business-media/${userId}/`))
+  );
+}
 
 export function normaliseBusinessInput(
   input: BusinessListingInput,
@@ -84,6 +151,17 @@ export function normaliseBusinessInput(
     phone: input.phone.trim(),
     whatsapp: input.whatsapp.replace(/[^\d]/g, ""),
     contactConsent: input.contactConsent === true,
+    media: (input.media ?? [])
+      .slice(0, BUSINESS_LISTING_LIMITS.mediaItems)
+      .map((item) => ({
+        kind: item.kind,
+        url: item.url.trim(),
+        pathname: item.pathname.trim(),
+        contentType: item.contentType,
+        ...(item.alt?.trim()
+          ? { alt: item.alt.trim().slice(0, BUSINESS_LISTING_LIMITS.mediaAlt) }
+          : {}),
+      })),
   };
 }
 
@@ -178,6 +256,20 @@ export function validateBusinessListing(
   if (!normal.contactConsent)
     errors.contactConsent =
       "Confirm that the club may publish your business contact details.";
+
+  const media = normal.media ?? [];
+  if (media.length > BUSINESS_LISTING_LIMITS.mediaItems)
+    errors.media = `Add up to ${BUSINESS_LISTING_LIMITS.mediaItems} photos or videos.`;
+  else if (
+    media.some(
+      (item) =>
+        !BUSINESS_MEDIA_TYPES.includes(item.contentType) ||
+        businessMediaKind(item.contentType) !== item.kind ||
+        !validBusinessMediaUrl(item.url) ||
+        !validBusinessMediaPath(item.pathname),
+    )
+  )
+    errors.media = "One or more media items are not valid.";
 
   return errors;
 }

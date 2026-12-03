@@ -7,6 +7,8 @@ import {
 import type {
   AdminBusinessListing,
   BusinessListing,
+  BusinessMediaItem,
+  BusinessMediaType,
 } from "../shared/member-businesses.js";
 import type { BusinessRepository } from "./business-db.js";
 import {
@@ -18,9 +20,14 @@ import {
   type EmailSender,
 } from "./email.js";
 import {
+  BUSINESS_MEDIA_TYPES,
+  businessMediaKind,
+  businessMediaMaxBytes,
   validateBusinessListing,
+  validBusinessMediaPath,
   type BusinessListingInput,
 } from "../shared/member-businesses.js";
+import { CLUB_ORIGIN, trustedSiteOrigins } from "./site-origin.js";
 
 interface Response {
   status(code: number): Response;
@@ -32,10 +39,14 @@ interface Dependencies {
   repository: BusinessRepository;
   resolveActor: ActorResolver;
   sendEmail?: EmailSender | null;
+  issueMediaToken?: (input: {
+    pathname: string;
+    contentType: BusinessMediaType;
+    maximumSizeInBytes: number;
+  }) => Promise<string>;
 }
 
 const CLUB_ID = "menengai";
-const CLUB_ORIGIN = "https://rotaractmenengai.org";
 const DEFAULT_NOTIFICATION_RECIPIENTS = [
   "morrismulitu@gmail.com",
   "menengairc@gmail.com",
@@ -90,6 +101,24 @@ async function deliverEmails(
 }
 
 function bodyInput(body: Record<string, unknown>): BusinessListingInput {
+  const media: BusinessMediaItem[] = Array.isArray(body.media)
+    ? body.media.map((item) => {
+        const value =
+          item && typeof item === "object"
+            ? (item as Record<string, unknown>)
+            : {};
+        return {
+          kind: value.kind === "video" ? "video" : "image",
+          url: typeof value.url === "string" ? value.url : "",
+          pathname: typeof value.pathname === "string" ? value.pathname : "",
+          contentType:
+            typeof value.contentType === "string"
+              ? (value.contentType as BusinessMediaType)
+              : ("application/octet-stream" as BusinessMediaType),
+          ...(typeof value.alt === "string" ? { alt: value.alt } : {}),
+        };
+      })
+    : [];
   return {
     businessName:
       typeof body.businessName === "string" ? body.businessName : "",
@@ -103,6 +132,7 @@ function bodyInput(body: Record<string, unknown>): BusinessListingInput {
     phone: typeof body.phone === "string" ? body.phone : "",
     whatsapp: typeof body.whatsapp === "string" ? body.whatsapp : "",
     contactConsent: body.contactConsent === true,
+    media,
   };
 }
 
@@ -250,6 +280,12 @@ export function createBusinessHandler(
     if (!actor)
       return response.status(401).json({ error: "Sign in to continue." });
     const requestHeaders = request.headers;
+    const originHeader = requestHeaders.origin;
+    const originValue = Array.isArray(originHeader)
+      ? originHeader[0]
+      : originHeader;
+    if (!trustedSiteOrigins(origin).has(originValue ?? ""))
+      return response.status(403).json({ error: "Origin not allowed." });
     const contentType = Array.isArray(requestHeaders["content-type"])
       ? requestHeaders["content-type"][0]
       : requestHeaders["content-type"];
@@ -265,9 +301,51 @@ export function createBusinessHandler(
     const body = request.body as Record<string, unknown>;
     const action = typeof body.action === "string" ? body.action : "";
 
+    if (action === "media-token") {
+      if (!dependencies.issueMediaToken)
+        return response.status(503).json({
+          error: "Media uploads are not connected on this deployment yet.",
+        });
+      const pathname =
+        typeof body.pathname === "string" ? body.pathname.trim() : "";
+      const contentType =
+        typeof body.contentType === "string"
+          ? (body.contentType as BusinessMediaType)
+          : null;
+      const size = typeof body.size === "number" ? body.size : 0;
+      if (
+        !contentType ||
+        !BUSINESS_MEDIA_TYPES.includes(contentType) ||
+        !validBusinessMediaPath(pathname, actor.userId)
+      )
+        return response
+          .status(422)
+          .json({ error: "Choose a valid photo or video." });
+      const maximumSizeInBytes = businessMediaMaxBytes(contentType);
+      if (!Number.isFinite(size) || size <= 0 || size > maximumSizeInBytes)
+        return response.status(422).json({
+          error: `That ${businessMediaKind(contentType)} is too large.`,
+        });
+      const clientToken = await dependencies.issueMediaToken({
+        pathname,
+        contentType,
+        maximumSizeInBytes,
+      });
+      return response.status(200).json({
+        upload: { clientToken, pathname, contentType, maximumSizeInBytes },
+      });
+    }
+
     if (action === "save") {
       const input = bodyInput(body);
       const errors = validateBusinessListing(input);
+      if (
+        !errors.media &&
+        (input.media ?? []).some(
+          (item) => !validBusinessMediaPath(item.pathname, actor.userId),
+        )
+      )
+        errors.media = "One or more media items do not belong to this account.";
       if (Object.keys(errors).length)
         return response.status(422).json({
           error: "Check the listing details.",

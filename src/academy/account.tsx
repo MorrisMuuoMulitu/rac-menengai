@@ -19,6 +19,7 @@ export interface Account {
   /** True when this deployment has a sign-in provider configured. */
   available: boolean;
   signedIn: boolean;
+  id: string | null;
   name: string | null;
   email: string | null;
   /** Short-lived session token for the API. Resolves to null when signed out. */
@@ -33,6 +34,7 @@ export const ANONYMOUS: Account = {
   ready: !HAS_SIGN_IN_PROVIDER,
   available: false,
   signedIn: false,
+  id: null,
   name: null,
   email: null,
   token: async () => null,

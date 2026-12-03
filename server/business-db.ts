@@ -6,6 +6,7 @@ import {
   type BusinessCategory,
   type BusinessListing,
   type BusinessListingInput,
+  type BusinessMediaItem,
   type BusinessStatus,
   type PublicBusinessListing,
 } from "../shared/member-businesses.js";
@@ -65,6 +66,7 @@ create table if not exists club_business_listing (
   phone text not null default '',
   whatsapp text not null default '',
   contact_consent boolean not null default false,
+  media jsonb not null default '[]'::jsonb,
   status text not null default 'pending'
     check (status in ('pending', 'published', 'changes_requested', 'rejected')),
   review_note text,
@@ -80,6 +82,8 @@ create index if not exists club_business_listing_owner_idx
   on club_business_listing (club_id, user_id, updated_at desc);
 create index if not exists club_business_listing_review_idx
   on club_business_listing (club_id, status, updated_at desc);
+alter table club_business_listing
+  add column if not exists media jsonb not null default '[]'::jsonb;
 `;
 
 function asIso(value: unknown): string | null {
@@ -99,6 +103,28 @@ function nullableText(value: unknown): string | null {
   return typeof value === "string" && value ? value : null;
 }
 
+function storedMedia(value: unknown): BusinessMediaItem[] {
+  let parsed = value;
+  if (typeof value === "string") {
+    try {
+      parsed = JSON.parse(value);
+    } catch {
+      return [];
+    }
+  }
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter((item): item is BusinessMediaItem =>
+    Boolean(
+      item &&
+      typeof item === "object" &&
+      (item as BusinessMediaItem).kind &&
+      typeof (item as BusinessMediaItem).url === "string" &&
+      typeof (item as BusinessMediaItem).pathname === "string" &&
+      typeof (item as BusinessMediaItem).contentType === "string",
+    ),
+  );
+}
+
 function baseListing(row: Record<string, unknown>): BusinessListing {
   return {
     id: String(row.id),
@@ -112,6 +138,7 @@ function baseListing(row: Record<string, unknown>): BusinessListing {
     email: nullableText(row.email),
     phone: nullableText(row.phone),
     whatsapp: nullableText(row.whatsapp),
+    media: storedMedia(row.media),
     publishedAt: asIso(row.published_at),
     status: text(row.status) as BusinessStatus,
     reviewNote: nullableText(row.review_note),
@@ -136,6 +163,7 @@ export function toPublicBusinessListing(
     email: listing.email,
     phone: listing.phone,
     whatsapp: listing.whatsapp,
+    media: listing.media,
     publishedAt: listing.publishedAt,
   };
 }
@@ -176,6 +204,7 @@ const inputValues = (
     normal.phone,
     normal.whatsapp,
     normal.contactConsent,
+    JSON.stringify(normal.media ?? []),
   ];
 };
 
@@ -247,10 +276,10 @@ export function createBusinessRepository(
          insert into club_business_listing (
            club_id, user_id, owner_name, owner_email, business_name, category,
            tagline, description, services, location, website, email, phone,
-           whatsapp, contact_consent, status, updated_at
+           whatsapp, contact_consent, media, status, updated_at
          )
-         select $1, $2, $14, $15, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
-                $13, 'pending', now()
+         select $1, $2, $15, $16, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+                $13, $14::jsonb, 'pending', now()
            from current_count
           where current_count.value < 3
          returning *`,
@@ -276,6 +305,7 @@ export function createBusinessRepository(
                 phone = $12,
                 whatsapp = $13,
                 contact_consent = $14,
+                media = $15::jsonb,
                 status = 'pending',
                 review_note = null,
                 reviewed_by = null,

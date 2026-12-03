@@ -13,7 +13,12 @@
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve, relative } from "node:path";
 
-const roots = ["api/contact.ts", "api/orientation.ts", "api/academy.ts"];
+const roots = [
+  "api/contact.ts",
+  "api/orientation.ts",
+  "api/academy.ts",
+  "api/businesses.ts",
+];
 const RUNTIME_IMPORT =
   /^\s*(?:import|export)\s+(?!type\b)[^;]*?from\s+["']([^"']+)["']/gm;
 const SIDE_EFFECT_IMPORT = /^\s*import\s+["']([^"']+)["']/gm;

@@ -16,6 +16,7 @@ import {
 } from "../../shared/member-businesses";
 import { ButtonLink, PageHero, PageMeta } from "../components/ui";
 import { loadPublicBusinesses } from "../lib/businesses";
+import BusinessMediaGallery from "../businesses/BusinessMediaGallery";
 
 function monogram(name: string): string {
   return name
@@ -122,6 +123,12 @@ export function BusinessesView({
               key={listing.id}
               data-category={listing.category}
             >
+              {listing.media.length ? (
+                <BusinessMediaGallery
+                  media={listing.media}
+                  businessName={listing.businessName}
+                />
+              ) : null}
               <header>
                 <span className="member-directory-monogram" aria-hidden="true">
                   {monogram(listing.businessName)}

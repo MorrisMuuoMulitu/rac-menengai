@@ -2,7 +2,15 @@ import type {
   AdminBusinessListing,
   BusinessListing,
   BusinessListingInput,
+  BusinessMediaItem,
+  BusinessMediaType,
   PublicBusinessListing,
+} from "../../shared/member-businesses";
+import {
+  BUSINESS_LISTING_LIMITS,
+  BUSINESS_MEDIA_TYPES,
+  businessMediaKind,
+  businessMediaMaxBytes,
 } from "../../shared/member-businesses";
 
 interface ListResponse<T> {
@@ -115,4 +123,91 @@ export function reviewBusinessListing(
     },
     token,
   );
+}
+
+function mediaTypeForFile(file: File): BusinessMediaType | null {
+  if (BUSINESS_MEDIA_TYPES.includes(file.type as BusinessMediaType))
+    return file.type as BusinessMediaType;
+  const inferred: Record<string, BusinessMediaType> = {
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png",
+    webp: "image/webp",
+    avif: "image/avif",
+    mp4: "video/mp4",
+    webm: "video/webm",
+    mov: "video/quicktime",
+  };
+  return inferred[file.name.split(".").pop()?.toLowerCase() ?? ""] ?? null;
+}
+
+export async function uploadBusinessMedia(
+  token: string | null,
+  userId: string,
+  file: File,
+  onProgress?: (percentage: number) => void,
+): Promise<BusinessMediaItem> {
+  if (!token) throw new BusinessError("Sign in again to upload media.", 401);
+  const contentType = mediaTypeForFile(file);
+  const kind = contentType ? businessMediaKind(contentType) : null;
+  if (!contentType || !kind)
+    throw new BusinessError(
+      "Use a JPG, PNG, WebP, AVIF, MP4, WebM or MOV file.",
+      422,
+    );
+  if (file.size > businessMediaMaxBytes(contentType))
+    throw new BusinessError(
+      `${kind === "video" ? "Videos" : "Photos"} must be ${Math.round(
+        businessMediaMaxBytes(contentType) / 1024 / 1024,
+      )} MB or smaller.`,
+      422,
+    );
+  const extension =
+    {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp",
+      "image/avif": "avif",
+      "video/mp4": "mp4",
+      "video/webm": "webm",
+      "video/quicktime": "mov",
+    }[contentType] ?? "bin";
+  const pathname = `business-media/${userId}/${crypto.randomUUID()}.${extension}`;
+  const { upload } = await request<{
+    upload: {
+      clientToken: string;
+      pathname: string;
+      contentType: BusinessMediaType;
+      maximumSizeInBytes: number;
+    };
+  }>(
+    "/api/businesses",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        action: "media-token",
+        pathname,
+        contentType,
+        size: file.size,
+      }),
+    },
+    token,
+  );
+  const { put } = await import("@vercel/blob/client");
+  const result = await put(upload.pathname, file, {
+    access: "public",
+    token: upload.clientToken,
+    contentType,
+    multipart: file.size > 4_500_000,
+    onUploadProgress: ({ percentage }) => onProgress?.(percentage),
+  });
+  return {
+    kind,
+    url: result.url,
+    pathname: result.pathname,
+    contentType,
+    alt: file.name
+      .replace(/\.[^.]+$/, "")
+      .slice(0, BUSINESS_LISTING_LIMITS.mediaAlt),
+  };
 }

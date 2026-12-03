@@ -11,6 +11,7 @@ const api = vi.hoisted(() => ({
     ready: true,
     available: true,
     signedIn: true,
+    id: "user_club_admin",
     name: "Club inbox",
     email: "menengairc@gmail.com",
     token: async () => "test-token",

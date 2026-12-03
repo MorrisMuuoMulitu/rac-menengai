@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   BUSINESS_CATEGORIES,
   BUSINESS_LISTING_LIMITS,
+  validBusinessMediaPath,
+  validBusinessMediaUrl,
   normaliseBusinessInput,
   validateBusinessListing,
   type BusinessListingInput,
@@ -123,7 +125,73 @@ describe("business listing validation", () => {
       services: 800,
       location: 120,
       contact: 300,
+      mediaItems: 6,
+      mediaAlt: 120,
+      imageBytes: 12 * 1024 * 1024,
+      videoBytes: 100 * 1024 * 1024,
     });
+  });
+
+  it("accepts approved photos and videos from the club's Blob store", () => {
+    expect(
+      validateBusinessListing({
+        ...valid,
+        media: [
+          {
+            kind: "image",
+            url: "https://store.public.blob.vercel-storage.com/business-media/user_1/photo.jpg",
+            pathname: "business-media/user_1/photo.jpg",
+            contentType: "image/jpeg",
+            alt: "A portrait session in Nakuru",
+          },
+          {
+            kind: "video",
+            url: "https://store.public.blob.vercel-storage.com/business-media/user_1/clip.mp4",
+            pathname: "business-media/user_1/clip.mp4",
+            contentType: "video/mp4",
+          },
+        ],
+      }),
+    ).toEqual({});
+  });
+
+  it("rejects media from arbitrary hosts or with mismatched kinds", () => {
+    expect(
+      validateBusinessListing({
+        ...valid,
+        media: [
+          {
+            kind: "image",
+            url: "https://example.com/photo.jpg",
+            pathname: "business-media/user_1/photo.jpg",
+            contentType: "image/jpeg",
+          },
+        ],
+      }).media,
+    ).toBe("One or more media items are not valid.");
+    expect(
+      validateBusinessListing({
+        ...valid,
+        media: [
+          {
+            kind: "video",
+            url: "https://store.public.blob.vercel-storage.com/business-media/user_1/photo.jpg",
+            pathname: "business-media/user_1/photo.jpg",
+            contentType: "image/jpeg",
+          },
+        ],
+      }).media,
+    ).toBe("One or more media items are not valid.");
+  });
+
+  it("scopes media paths to the signed-in owner", () => {
+    expect(
+      validBusinessMediaPath("business-media/user_1/photo.jpg", "user_1"),
+    ).toBe(true);
+    expect(
+      validBusinessMediaPath("business-media/user_2/photo.jpg", "user_1"),
+    ).toBe(false);
+    expect(validBusinessMediaUrl("http://example.com/photo.jpg")).toBe(false);
   });
 });
 

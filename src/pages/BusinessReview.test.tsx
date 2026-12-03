@@ -12,6 +12,7 @@ const api = vi.hoisted(() => ({
     ready: true,
     available: true,
     signedIn: true,
+    id: "user_club_admin",
     name: "Club Admin",
     email: "admin@example.com",
     token: async () => "isolated-test-token",
@@ -52,6 +53,15 @@ const listing: AdminBusinessListing = {
   email: "hello@example.com",
   phone: "+254 700 000 000",
   whatsapp: "254700000000",
+  media: [
+    {
+      kind: "image",
+      url: "https://store.public.blob.vercel-storage.com/business-media/user_club_admin/shop.jpg",
+      pathname: "business-media/user_club_admin/shop.jpg",
+      contentType: "image/jpeg",
+      alt: "Review media preview",
+    },
+  ],
   publishedAt: null,
   status: "pending",
   reviewNote: null,
@@ -62,6 +72,18 @@ const listing: AdminBusinessListing = {
 };
 
 describe("business review queue", () => {
+  it("shows the submitted media before a decision", () => {
+    render(
+      <BusinessReviewView
+        listings={[listing]}
+        busyId=""
+        error=""
+        onReview={vi.fn()}
+      />,
+    );
+    expect(screen.getByAltText("Review media preview")).toBeTruthy();
+  });
+
   it("requires an explanation before requesting changes", () => {
     const review = vi.fn();
     render(

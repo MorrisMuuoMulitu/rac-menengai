@@ -1,10 +1,12 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Actor, AuthRequest } from "./academy-auth.js";
 import type {
   AdminBusinessListing,
   BusinessCategory,
   BusinessListing,
   BusinessListingInput,
+  BusinessMediaItem,
+  BusinessMediaType,
   PublicBusinessListing,
 } from "../shared/member-businesses.js";
 import type { BusinessOwner, BusinessRepository } from "./business-db.js";
@@ -44,6 +46,14 @@ const input: BusinessListingInput = {
   phone: "+254 700 000 000",
   whatsapp: "254700000000",
   contactConsent: true,
+};
+
+const image: BusinessMediaItem = {
+  kind: "image",
+  url: "https://store.public.blob.vercel-storage.com/business-media/user_owner/photo.jpg",
+  pathname: "business-media/user_owner/photo.jpg",
+  contentType: "image/jpeg",
+  alt: "A studio portrait",
 };
 
 class MemoryRepository implements BusinessRepository {
@@ -88,6 +98,7 @@ class MemoryRepository implements BusinessRepository {
       id: `listing-${++this.sequence}`,
       ...input,
       category: input.category as BusinessCategory,
+      media: input.media ?? [],
       status: "pending",
       reviewNote: null,
       publishedAt: null,
@@ -169,7 +180,12 @@ function call(
       method,
       url,
       body,
-      headers: body ? { "content-type": "application/json" } : {},
+      headers: body
+        ? {
+            "content-type": "application/json",
+            origin: "https://rotaractmenengai.org",
+          }
+        : {},
     };
     void handler(request, response, actor);
   });
@@ -180,6 +196,13 @@ describe("business API", () => {
   let handler: ReturnType<typeof createBusinessHandler>;
   let sent: EmailMessage[];
   let sendEmail: EmailSender;
+  let issueMediaToken = vi.fn(
+    async (_input: {
+      pathname: string;
+      contentType: BusinessMediaType;
+      maximumSizeInBytes: number;
+    }) => "vercel_blob_client_test",
+  );
 
   beforeEach(() => {
     repository = new MemoryRepository();
@@ -188,6 +211,7 @@ describe("business API", () => {
       sent.push(message);
       return { id: `email-${sent.length}` };
     };
+    issueMediaToken.mockClear();
     handler = createBusinessHandler(
       {
         SITE_ORIGIN: "https://rotaractmenengai.org",
@@ -198,6 +222,7 @@ describe("business API", () => {
         repository,
         resolveActor: async () => null,
         sendEmail,
+        issueMediaToken,
       },
     );
   });
@@ -266,6 +291,70 @@ describe("business API", () => {
       note: "",
     });
     expect(reviewed.status).toBe(422);
+  });
+
+  it("issues a signed upload token only for the owner's media path", async () => {
+    const issued = await call(handler, "POST", "/api/businesses", owner, {
+      action: "media-token",
+      pathname: "business-media/user_owner/photo.jpg",
+      contentType: "image/jpeg",
+      size: 4096,
+    });
+
+    expect(issued.status).toBe(200);
+    expect(issued.body).toMatchObject({
+      upload: {
+        clientToken: "vercel_blob_client_test",
+        pathname: "business-media/user_owner/photo.jpg",
+        contentType: "image/jpeg",
+        maximumSizeInBytes: 12 * 1024 * 1024,
+      },
+    });
+    expect(issueMediaToken).toHaveBeenCalledWith({
+      pathname: "business-media/user_owner/photo.jpg",
+      contentType: "image/jpeg",
+      maximumSizeInBytes: 12 * 1024 * 1024,
+    });
+
+    const foreign = await call(handler, "POST", "/api/businesses", owner, {
+      action: "media-token",
+      pathname: "business-media/user_other/photo.jpg",
+      contentType: "image/jpeg",
+      size: 4096,
+    });
+    expect(foreign.status).toBe(422);
+    expect(issueMediaToken).toHaveBeenCalledTimes(1);
+  });
+
+  it("stores approved media with the listing and rejects another owner's path", async () => {
+    const saved = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      ...input,
+      media: [image],
+    });
+    expect(saved.status).toBe(200);
+    expect(saved.body).toMatchObject({
+      listing: { media: [image] },
+    });
+
+    const foreign = await call(handler, "POST", "/api/businesses", owner, {
+      action: "save",
+      ...input,
+      businessName: "Another Studio",
+      media: [
+        {
+          ...image,
+          pathname: "business-media/user_other/photo.jpg",
+          url: "https://store.public.blob.vercel-storage.com/business-media/user_other/photo.jpg",
+        },
+      ],
+    });
+    expect(foreign.status).toBe(422);
+    expect(foreign.body).toMatchObject({
+      fields: {
+        media: "One or more media items do not belong to this account.",
+      },
+    });
   });
 
   it("refuses a fourth listing for the same user", async () => {

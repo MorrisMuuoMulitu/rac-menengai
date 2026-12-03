@@ -43,6 +43,7 @@ function Publisher({ redirectUrl }: { redirectUrl: string }) {
       ready: isLoaded,
       available: isLoaded,
       signedIn: Boolean(isLoaded && isSignedIn),
+      id: user?.id ?? null,
       name: user?.fullName ?? user?.username ?? null,
       email: user?.primaryEmailAddress?.emailAddress ?? null,
       token: async () => {

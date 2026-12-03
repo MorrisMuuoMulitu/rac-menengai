@@ -1,10 +1,21 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   BriefcaseBusiness,
+  Camera,
+  Images,
   Loader2,
+  Play,
   ShieldAlert,
+  Trash2,
+  Upload,
 } from "lucide-react";
 import {
   BUSINESS_CATEGORIES,
@@ -13,6 +24,7 @@ import {
   type BusinessFieldErrors,
   type BusinessListing,
   type BusinessListingInput,
+  type BusinessMediaItem,
   type BusinessStatus,
 } from "../../shared/member-businesses";
 import { useAccount } from "../academy/account";
@@ -22,6 +34,7 @@ import {
   BusinessError,
   loadMyBusinesses,
   saveBusinessListing,
+  uploadBusinessMedia,
 } from "../lib/businesses";
 import "../academy.css";
 
@@ -37,6 +50,7 @@ const EMPTY_FORM: BusinessListingInput = {
   phone: "",
   whatsapp: "",
   contactConsent: false,
+  media: [],
 };
 
 const STATUS_LABEL: Record<BusinessStatus, string> = {
@@ -59,6 +73,7 @@ function listingInput(listing: BusinessListing): BusinessListingInput {
     phone: listing.phone ?? "",
     whatsapp: listing.whatsapp ?? "",
     contactConsent: true,
+    media: listing.media,
   };
 }
 
@@ -67,6 +82,7 @@ export function MemberBusinessesView({
   busy,
   error,
   onSave,
+  onUploadMedia,
 }: {
   listings: BusinessListing[];
   busy: boolean;
@@ -75,11 +91,19 @@ export function MemberBusinessesView({
     id: string | null,
     input: BusinessListingInput,
   ) => Promise<boolean> | boolean;
+  onUploadMedia?: (
+    file: File,
+    onProgress: (percentage: number) => void,
+  ) => Promise<BusinessMediaItem>;
 }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<BusinessListingInput>(EMPTY_FORM);
   const [fields, setFields] = useState<BusinessFieldErrors>({});
   const [localError, setLocalError] = useState("");
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const libraryInput = useRef<HTMLInputElement>(null);
+  const cameraInput = useRef<HTMLInputElement>(null);
+  const videoInput = useRef<HTMLInputElement>(null);
 
   function update<K extends keyof BusinessListingInput>(
     field: K,
@@ -101,6 +125,64 @@ export function MemberBusinessesView({
     setForm(EMPTY_FORM);
     setFields({});
     setLocalError("");
+    setUploadProgress(null);
+  }
+
+  async function addMedia(fileList: FileList | null) {
+    const files = Array.from(fileList ?? []);
+    if (!files.length) return;
+    if (!onUploadMedia) {
+      setLocalError("Media uploads are unavailable in this preview.");
+      return;
+    }
+    const current = form.media ?? [];
+    const available = BUSINESS_LISTING_LIMITS.mediaItems - current.length;
+    if (available <= 0) {
+      setLocalError(
+        `A listing can hold up to ${BUSINESS_LISTING_LIMITS.mediaItems} photos and videos.`,
+      );
+      return;
+    }
+    const selected = files.slice(0, available);
+    if (files.length > available)
+      setLocalError(
+        `Only ${available} more ${
+          available === 1 ? "item fits" : "items fit"
+        } in this listing.`,
+      );
+    else setLocalError("");
+
+    setUploadProgress(0);
+    const uploaded: BusinessMediaItem[] = [];
+    try {
+      for (const file of selected) {
+        const item = await onUploadMedia(file, setUploadProgress);
+        uploaded.push(item);
+      }
+      setForm((value) => ({
+        ...value,
+        media: [...(value.media ?? []), ...uploaded],
+      }));
+      setFields((value) => ({ ...value, media: undefined }));
+    } catch (cause) {
+      setLocalError(
+        cause instanceof Error
+          ? cause.message
+          : "One of those files did not upload.",
+      );
+    } finally {
+      setUploadProgress(null);
+      if (libraryInput.current) libraryInput.current.value = "";
+      if (cameraInput.current) cameraInput.current.value = "";
+      if (videoInput.current) videoInput.current.value = "";
+    }
+  }
+
+  function removeMedia(pathname: string) {
+    setForm((value) => ({
+      ...value,
+      media: (value.media ?? []).filter((item) => item.pathname !== pathname),
+    }));
   }
 
   async function submit(event: FormEvent) {
@@ -158,6 +240,21 @@ export function MemberBusinessesView({
                   </span>
                   <h3>{listing.businessName}</h3>
                   <p>{listing.tagline}</p>
+                  {listing.media.length ? (
+                    <p className="business-media-summary">
+                      <Images size={14} aria-hidden="true" />
+                      {
+                        listing.media.filter((item) => item.kind === "image")
+                          .length
+                      }{" "}
+                      photos ·{" "}
+                      {
+                        listing.media.filter((item) => item.kind === "video")
+                          .length
+                      }{" "}
+                      videos
+                    </p>
+                  ) : null}
                   {listing.reviewNote ? (
                     <p className="business-review-note">
                       <strong>Admin note:</strong> {listing.reviewNote}
@@ -249,6 +346,139 @@ export function MemberBusinessesView({
             />
             {fields.services ? <span>{fields.services}</span> : null}
           </label>
+          <div className="business-media-field business-form-wide">
+            <div className="business-media-field-head">
+              <div>
+                <h3>Photos and videos</h3>
+                <p>
+                  Show the work, space or team behind the business. The first
+                  item leads your public card. Up to{" "}
+                  {BUSINESS_LISTING_LIMITS.mediaItems} items.
+                </p>
+              </div>
+              <span>
+                {form.media?.length ?? 0}/{BUSINESS_LISTING_LIMITS.mediaItems}
+              </span>
+            </div>
+            <div className="business-media-actions">
+              <button
+                className="btn btn-secondary btn-sm"
+                type="button"
+                disabled={uploadProgress !== null}
+                onClick={() => libraryInput.current?.click()}
+              >
+                <Upload size={16} aria-hidden="true" /> Add photos or videos
+              </button>
+              <button
+                className="btn btn-secondary btn-sm"
+                type="button"
+                disabled={uploadProgress !== null}
+                onClick={() => cameraInput.current?.click()}
+              >
+                <Camera size={16} aria-hidden="true" /> Take a photo
+              </button>
+              <button
+                className="btn btn-secondary btn-sm"
+                type="button"
+                disabled={uploadProgress !== null}
+                onClick={() => videoInput.current?.click()}
+              >
+                <Play size={16} aria-hidden="true" /> Record a video
+              </button>
+            </div>
+            <input
+              ref={libraryInput}
+              className="sr-only"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm,video/quicktime"
+              multiple
+              aria-label="Choose photos or videos from device"
+              onChange={(event) => void addMedia(event.target.files)}
+            />
+            <input
+              ref={cameraInput}
+              className="sr-only"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              capture="environment"
+              aria-label="Capture a photo with camera"
+              onChange={(event) => void addMedia(event.target.files)}
+            />
+            <input
+              ref={videoInput}
+              className="sr-only"
+              type="file"
+              accept="video/mp4,video/webm,video/quicktime"
+              capture="environment"
+              aria-label="Record a video with camera"
+              onChange={(event) => void addMedia(event.target.files)}
+            />
+            {uploadProgress !== null ? (
+              <div className="business-media-uploading" role="status">
+                <span>
+                  <Loader2
+                    className="academy-spin"
+                    size={16}
+                    aria-hidden="true"
+                  />{" "}
+                  Uploading media… {Math.round(uploadProgress)}%
+                </span>
+                <progress max="100" value={uploadProgress}>
+                  {Math.round(uploadProgress)}%
+                </progress>
+              </div>
+            ) : null}
+            {form.media?.length ? (
+              <ul className="business-media-edit-list">
+                {form.media.map((item, index) => (
+                  <li key={item.pathname}>
+                    <div className="business-media-edit-preview">
+                      {item.kind === "image" ? (
+                        <img
+                          src={item.url}
+                          alt={item.alt || `Business photo ${index + 1}`}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <video
+                          src={item.url}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          aria-label={item.alt || `Business video ${index + 1}`}
+                        />
+                      )}
+                    </div>
+                    <div>
+                      <strong>
+                        {index === 0
+                          ? "Lead media"
+                          : item.kind === "image"
+                            ? "Photo"
+                            : "Video"}
+                      </strong>
+                      <span>
+                        {item.kind === "image" ? "Image" : "Video"} uploaded
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${item.kind} ${index + 1}`}
+                      onClick={() => removeMedia(item.pathname)}
+                    >
+                      <Trash2 size={15} aria-hidden="true" /> Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="business-media-empty">
+                A listing can be published without media, but photos or a short
+                video make it easier for people to understand the business.
+              </p>
+            )}
+            {fields.media ? <p role="alert">{fields.media}</p> : null}
+          </div>
           <label>
             Location or service area
             <input
@@ -323,7 +553,7 @@ export function MemberBusinessesView({
             <button
               className="btn btn-primary btn-md"
               type="submit"
-              disabled={busy}
+              disabled={busy || uploadProgress !== null}
             >
               {busy ? (
                 <Loader2
@@ -402,6 +632,20 @@ export default function MemberBusinessesPage() {
     }
   }
 
+  async function uploadMedia(
+    file: File,
+    onProgress: (percentage: number) => void,
+  ) {
+    if (!account.id)
+      throw new BusinessError("Sign in again to upload media.", 401);
+    return uploadBusinessMedia(
+      await account.token(),
+      account.id,
+      file,
+      onProgress,
+    );
+  }
+
   return (
     <>
       <PageMeta
@@ -445,6 +689,7 @@ export default function MemberBusinessesPage() {
               busy={busy}
               error={error}
               onSave={save}
+              onUploadMedia={uploadMedia}
             />
           ) : null}
         </div>

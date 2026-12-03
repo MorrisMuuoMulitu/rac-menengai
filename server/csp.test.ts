@@ -79,6 +79,22 @@ describe("Content-Security-Policy", () => {
     expect(directive("img-src")).toContain("https://i.ytimg.com");
   });
 
+  it("allows approved business media and direct camera capture", () => {
+    expect(directive("img-src")).toContain(
+      "https://*.public.blob.vercel-storage.com",
+    );
+    expect(directive("media-src")).toContain(
+      "https://*.public.blob.vercel-storage.com",
+    );
+    expect(directive("connect-src")).toContain(
+      "https://blob.vercel-storage.com",
+    );
+    expect(
+      config.routes.find((route) => route.headers?.["Permissions-Policy"])
+        ?.headers?.["Permissions-Policy"],
+    ).toContain("camera=(self)");
+  });
+
   it("lets Clerk's own UI load its webfont", () => {
     /*
      * Clerk's sign-in UI injects a Google Fonts stylesheet and then loads the

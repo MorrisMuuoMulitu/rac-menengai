@@ -28,6 +28,7 @@ const listings: PublicBusinessListing[] = [
     email: "hello@example.com",
     phone: "+254 700 000 000",
     whatsapp: "254700000000",
+    media: [],
     publishedAt: "2026-12-03T11:00:00.000Z",
   },
   {
@@ -43,6 +44,7 @@ const listings: PublicBusinessListing[] = [
     email: "care@afya.example",
     phone: "+254 711 000 000",
     whatsapp: null,
+    media: [],
     publishedAt: "2026-12-02T11:00:00.000Z",
   },
 ];
@@ -102,5 +104,33 @@ describe("public business directory", () => {
         .getByRole("link", { name: "Message Menengai Studio on WhatsApp" })
         .getAttribute("href"),
     ).toBe("https://wa.me/254700000000");
+  });
+
+  it("shows approved photos and videos in the business card", () => {
+    renderView([
+      {
+        ...listings[0],
+        media: [
+          {
+            kind: "image",
+            url: "https://store.public.blob.vercel-storage.com/business-media/user_1/shop.jpg",
+            pathname: "business-media/user_1/shop.jpg",
+            contentType: "image/jpeg",
+            alt: "The studio entrance",
+          },
+          {
+            kind: "video",
+            url: "https://store.public.blob.vercel-storage.com/business-media/user_1/showreel.mp4",
+            pathname: "business-media/user_1/showreel.mp4",
+            contentType: "video/mp4",
+          },
+        ],
+      },
+    ]);
+
+    expect(screen.getByAltText("The studio entrance")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show video 2 of 2" }));
+    expect(screen.getByLabelText("Menengai Studio video 2")).toBeTruthy();
+    expect(screen.getByText("Video 2 of 2")).toBeTruthy();
   });
 });

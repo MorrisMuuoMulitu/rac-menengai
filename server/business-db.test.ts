@@ -42,6 +42,15 @@ const row = {
   phone: "+254 700 000 000",
   whatsapp: "254700000000",
   contact_consent: true,
+  media: [
+    {
+      kind: "image",
+      url: "https://store.public.blob.vercel-storage.com/business-media/user_private/photo.jpg",
+      pathname: "business-media/user_private/photo.jpg",
+      contentType: "image/jpeg",
+      alt: "A portrait session",
+    },
+  ],
   status: "pending",
   review_note: "Private admin note",
   reviewed_by: "admin@example.com",
@@ -58,6 +67,12 @@ describe("business row mapping", () => {
       id: "listing-1",
       businessName: "Menengai Studio",
       category: "Creative services",
+      media: [
+        {
+          kind: "image",
+          pathname: "business-media/user_private/photo.jpg",
+        },
+      ],
     });
     expect(result).not.toHaveProperty("ownerId");
     expect(result).not.toHaveProperty("ownerEmail");
@@ -93,6 +108,9 @@ describe("business repository SQL", () => {
       "status in ('pending', 'published', 'changes_requested', 'rejected')",
     );
     expect(BUSINESS_SCHEMA).toContain("contact_consent boolean not null");
+    expect(BUSINESS_SCHEMA).toContain(
+      "add column if not exists media jsonb not null",
+    );
   });
 
   it("limits public reads to approved, consented listings", async () => {
@@ -110,6 +128,7 @@ describe("business repository SQL", () => {
     const sql = calls[calls.length - 1]?.sql ?? "";
     expect(sql).toContain("status = 'pending'");
     expect(sql).toContain("published_at = null");
+    expect(sql).toContain("media = $15::jsonb");
     expect(sql).toContain("where club_id = $1 and user_id = $2 and id = $3");
   });
 

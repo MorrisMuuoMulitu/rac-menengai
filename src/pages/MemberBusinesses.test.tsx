@@ -8,7 +8,10 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import type { BusinessListing } from "../../shared/member-businesses";
+import type {
+  BusinessListing,
+  BusinessMediaItem,
+} from "../../shared/member-businesses";
 import MemberBusinessesPage, { MemberBusinessesView } from "./MemberBusinesses";
 
 const api = vi.hoisted(() => ({
@@ -18,6 +21,7 @@ const api = vi.hoisted(() => ({
     ready: true,
     available: true,
     signedIn: true,
+    id: "user_business_owner",
     name: "Business Owner",
     email: "owner@example.com",
     token: async () => "isolated-test-token",
@@ -58,6 +62,7 @@ const published: BusinessListing = {
   email: "hello@example.com",
   phone: "+254 700 000 000",
   whatsapp: "254700000000",
+  media: [],
   publishedAt: "2026-12-03T11:00:00.000Z",
   status: "published",
   reviewNote: null,
@@ -105,6 +110,53 @@ describe("member business dashboard", () => {
     expect(
       screen.getByText("Please explain the services more clearly."),
     ).toBeTruthy();
+  });
+
+  it("offers camera capture and uploads photos into the listing preview", async () => {
+    const uploaded: BusinessMediaItem = {
+      kind: "image",
+      url: "https://store.public.blob.vercel-storage.com/business-media/user_business_owner/photo.jpg",
+      pathname: "business-media/user_business_owner/photo.jpg",
+      contentType: "image/jpeg",
+      alt: "Shop front",
+    };
+    const onUploadMedia = vi.fn(
+      async (
+        _file: File,
+        onProgress: (percentage: number) => void,
+      ): Promise<BusinessMediaItem> => {
+        onProgress(55);
+        return uploaded;
+      },
+    );
+    render(
+      <MemberBusinessesView
+        listings={[]}
+        busy={false}
+        error=""
+        onSave={vi.fn()}
+        onUploadMedia={onUploadMedia}
+      />,
+    );
+
+    expect(
+      screen
+        .getByLabelText("Capture a photo with camera")
+        .getAttribute("capture"),
+    ).toBe("environment");
+    const file = new File(["photo"], "shop.jpg", { type: "image/jpeg" });
+    fireEvent.change(
+      screen.getByLabelText("Choose photos or videos from device"),
+      {
+        target: { files: [file] },
+      },
+    );
+
+    await waitFor(() =>
+      expect(onUploadMedia).toHaveBeenCalledWith(file, expect.any(Function)),
+    );
+    expect(await screen.findByText("Lead media")).toBeTruthy();
+    expect(screen.getByAltText("Shop front")).toBeTruthy();
   });
 
   it("keeps the member's form open when a save fails", async () => {

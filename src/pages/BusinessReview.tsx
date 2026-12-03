@@ -5,6 +5,7 @@ import type { AdminBusinessListing } from "../../shared/member-businesses";
 import { useAccount } from "../academy/account";
 import { AccountChip } from "../academy/AccountChip";
 import { PageMeta } from "../components/ui";
+import BusinessMediaGallery from "../businesses/BusinessMediaGallery";
 import {
   BusinessError,
   loadBusinessReviewQueue,
@@ -83,6 +84,13 @@ export function BusinessReviewView({
               </a>
             </div>
           </header>
+          {listing.media.length ? (
+            <BusinessMediaGallery
+              media={listing.media}
+              businessName={listing.businessName}
+              variant="review"
+            />
+          ) : null}
           <p className="business-review-tagline">{listing.tagline}</p>
           <p>{listing.description}</p>
           <dl>
