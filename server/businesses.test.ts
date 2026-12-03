@@ -440,6 +440,9 @@ describe("business API", () => {
     });
 
     expect(reviewed.status).toBe(200);
+    expect(reviewed.body).toMatchObject({
+      notifications: { attempted: 2, sent: 2, failed: 0 },
+    });
     expect(sent).toHaveLength(2);
     expect(sent[0]).toMatchObject({
       to: ["owner@example.com"],

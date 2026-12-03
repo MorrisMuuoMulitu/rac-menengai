@@ -85,7 +85,8 @@ async function deliverEmails(
   sendEmail: EmailSender | null | undefined,
   messages: EmailMessage[],
 ) {
-  if (!sendEmail) return;
+  if (!sendEmail)
+    return { attempted: 0, sent: 0, failed: messages.length || 0 };
   const results = await Promise.allSettled(
     messages.map((message) => sendEmail(message)),
   );
@@ -97,6 +98,11 @@ async function deliverEmails(
           ? result.reason.message
           : String(result.reason),
       );
+    return {
+      attempted: results.length,
+      sent: results.filter((result) => result.status === "fulfilled").length,
+      failed: results.filter((result) => result.status === "rejected").length,
+    };
   }
 }
 
@@ -179,7 +185,7 @@ export function createBusinessHandler(
         idempotencyKey: `business-${created ? "created" : "updated"}-admin-${listing.id}-${listing.updatedAt}`,
       });
     }
-    await deliverEmails(dependencies.sendEmail, messages);
+    return deliverEmails(dependencies.sendEmail, messages);
   }
 
   async function notifyDecision(actor: Actor, listing: AdminBusinessListing) {
@@ -221,7 +227,7 @@ export function createBusinessHandler(
         idempotencyKey: `business-${listing.status}-admin-${listing.id}-${listing.updatedAt}`,
       });
     }
-    await deliverEmails(dependencies.sendEmail, messages);
+    return deliverEmails(dependencies.sendEmail, messages);
   }
 
   return async function handler(
@@ -419,9 +425,11 @@ export function createBusinessHandler(
         note,
         actor.email ?? actor.userId,
       );
-      if (listing) await notifyDecision(actor, listing);
+      const notifications = listing
+        ? await notifyDecision(actor, listing)
+        : { attempted: 0, sent: 0, failed: 0 };
       return listing
-        ? response.status(200).json({ listing })
+        ? response.status(200).json({ listing, notifications })
         : response.status(404).json({ error: "Business listing not found." });
     }
 

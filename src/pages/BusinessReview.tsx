@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Check, Loader2, ShieldAlert, Store, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  Loader2,
+  ShieldAlert,
+  Store,
+  X,
+} from "lucide-react";
 import type { AdminBusinessListing } from "../../shared/member-businesses";
 import { useAccount } from "../academy/account";
 import { AccountChip } from "../academy/AccountChip";
@@ -181,6 +189,10 @@ export default function BusinessReviewPage() {
   >("loading");
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState("");
+  const [notice, setNotice] = useState<{
+    kind: "good" | "info";
+    message: string;
+  } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -217,8 +229,30 @@ export default function BusinessReviewPage() {
   ) {
     setBusyId(id);
     setError("");
+    setNotice(null);
     try {
-      await reviewBusinessListing(await account.token(), id, decision, note);
+      const result = await reviewBusinessListing(
+        await account.token(),
+        id,
+        decision,
+        note,
+      );
+      const action =
+        decision === "published"
+          ? "approved and published"
+          : decision === "rejected"
+            ? "denied"
+            : "returned for changes";
+      const emailStatus =
+        result.notifications.failed > 0
+          ? "The decision saved, but an email notification failed. Check the delivery settings."
+          : result.notifications.sent > 0
+            ? "Owner and admin notification emails sent."
+            : "The decision saved. Email notifications are not configured.";
+      setNotice({
+        kind: result.notifications.failed > 0 ? "info" : "good",
+        message: `${result.listing.businessName} was ${action}. ${emailStatus}`,
+      });
       await load();
     } catch (cause) {
       setError(
@@ -251,6 +285,20 @@ export default function BusinessReviewPage() {
             Only approved listings appear in the public business directory.
             Approve, request changes or reject each submission.
           </p>
+          {notice ? (
+            <p
+              className={`academy-notice ${notice.kind}`}
+              role="status"
+              aria-live="polite"
+            >
+              {notice.kind === "good" ? (
+                <CheckCircle2 size={17} aria-hidden="true" />
+              ) : (
+                <ShieldAlert size={17} aria-hidden="true" />
+              )}
+              {notice.message}
+            </p>
+          ) : null}
           {status === "loading" ? (
             <p className="academy-saving" role="status">
               <Loader2 className="academy-spin" size={16} aria-hidden="true" />{" "}

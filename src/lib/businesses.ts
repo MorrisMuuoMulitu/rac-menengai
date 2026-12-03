@@ -115,7 +115,10 @@ export function reviewBusinessListing(
   status: "published" | "changes_requested" | "rejected",
   note: string,
 ) {
-  return request<{ listing: BusinessListing }>(
+  return request<{
+    listing: BusinessListing;
+    notifications: { attempted: number; sent: number; failed: number };
+  }>(
     "/api/businesses",
     {
       method: "POST",

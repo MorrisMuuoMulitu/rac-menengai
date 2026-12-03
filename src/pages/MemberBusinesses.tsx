@@ -299,11 +299,6 @@ export function MemberBusinessesView({
             public view until it is approved again.
           </p>
         ) : null}
-        {success ? (
-          <p className="academy-notice good" role="status" aria-live="polite">
-            <CheckCircle2 size={17} aria-hidden="true" /> {success}
-          </p>
-        ) : null}
         {error || localError ? (
           <p className="academy-notice error" role="alert">
             <ShieldAlert size={17} aria-hidden="true" /> {error || localError}
@@ -565,6 +560,15 @@ export function MemberBusinessesView({
           {fields.contact ? <p role="alert">{fields.contact}</p> : null}
           {fields.contactConsent ? (
             <p role="alert">{fields.contactConsent}</p>
+          ) : null}
+          {success ? (
+            <p
+              className="academy-notice good business-submit-success business-form-wide"
+              role="status"
+              aria-live="polite"
+            >
+              <CheckCircle2 size={17} aria-hidden="true" /> {success}
+            </p>
           ) : null}
           <div className="business-form-actions business-form-wide">
             <button

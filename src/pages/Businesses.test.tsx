@@ -133,4 +133,22 @@ describe("public business directory", () => {
     expect(screen.getByLabelText("Menengai Studio video 2")).toBeTruthy();
     expect(screen.getByText("Video 2 of 2")).toBeTruthy();
   });
+
+  it("keeps long business copy behind an optional full listing panel", () => {
+    renderView([
+      {
+        ...listings[0],
+        description:
+          "Menengai Studio documents community projects, people and businesses with thoughtful photography and video across Nakuru and neighbouring counties. The studio works with community organisations, growing businesses and event teams on practical visual storytelling, from the first planning conversation through final delivery.",
+        services:
+          "Event photography, business portraits, video production, visual storytelling, editing, social media content",
+      },
+    ]);
+
+    expect(screen.getByText("Read full listing")).toBeTruthy();
+    expect(screen.getByText("+2 more")).toBeTruthy();
+    expect(
+      document.querySelector(".member-directory-description"),
+    ).toBeTruthy();
+  });
 });

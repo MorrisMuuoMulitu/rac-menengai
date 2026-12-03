@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   Globe2,
+  Images,
   Mail,
   MapPin,
   MessageCircle,
@@ -25,6 +26,13 @@ function monogram(name: string): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
+}
+
+function serviceItems(value: string): string[] {
+  return value
+    .split(/[,;·\n]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
 }
 
 export function BusinessesView({
@@ -117,84 +125,115 @@ export function BusinessesView({
       ) : null}
       {!loading && filtered.length > 0 ? (
         <div className="member-directory-grid">
-          {filtered.map((listing, index) => (
-            <article
-              className="member-directory-card"
-              key={listing.id}
-              data-category={listing.category}
-            >
-              {listing.media.length ? (
-                <BusinessMediaGallery
-                  media={listing.media}
-                  businessName={listing.businessName}
-                />
-              ) : null}
-              <header>
-                <span className="member-directory-monogram" aria-hidden="true">
-                  {monogram(listing.businessName)}
-                </span>
-                <div>
-                  <p>{listing.category}</p>
-                  <h2>{listing.businessName}</h2>
+          {filtered.map((listing) => {
+            const services = serviceItems(listing.services);
+            const compactServices = services.slice(0, 4);
+            return (
+              <article
+                className="member-directory-card"
+                key={listing.id}
+                data-category={listing.category}
+              >
+                {listing.media.length ? (
+                  <BusinessMediaGallery
+                    media={listing.media}
+                    businessName={listing.businessName}
+                  />
+                ) : null}
+                <header>
+                  <span
+                    className="member-directory-monogram"
+                    aria-hidden="true"
+                  >
+                    {monogram(listing.businessName)}
+                  </span>
+                  <div>
+                    <p>{listing.category}</p>
+                    <h2>{listing.businessName}</h2>
+                  </div>
+                </header>
+                <p className="member-directory-tagline">{listing.tagline}</p>
+                <p className="member-directory-description">
+                  {listing.description}
+                </p>
+                <ul
+                  className="member-directory-services"
+                  aria-label="Services offered"
+                >
+                  {compactServices.map((service) => (
+                    <li key={service}>{service}</li>
+                  ))}
+                  {services.length > compactServices.length ? (
+                    <li>+{services.length - compactServices.length} more</li>
+                  ) : null}
+                </ul>
+                <div className="member-directory-meta">
+                  <span>
+                    <MapPin size={14} aria-hidden="true" /> {listing.location}
+                  </span>
+                  {listing.media.length ? (
+                    <span>
+                      <Images size={14} aria-hidden="true" />{" "}
+                      {listing.media.length}{" "}
+                      {listing.media.length === 1 ? "visual" : "visuals"}
+                    </span>
+                  ) : null}
                 </div>
-                <span className="member-directory-index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </header>
-              <p className="member-directory-tagline">{listing.tagline}</p>
-              <p>{listing.description}</p>
-              <dl>
-                <div>
-                  <dt>Services</dt>
-                  <dd>{listing.services}</dd>
+                {listing.description.length > 180 ||
+                services.length > compactServices.length ? (
+                  <details className="member-directory-more">
+                    <summary>Read full listing</summary>
+                    <div>
+                      <p>{listing.description}</p>
+                      {services.length ? (
+                        <p>
+                          <strong>Services:</strong> {services.join(", ")}
+                        </p>
+                      ) : null}
+                    </div>
+                  </details>
+                ) : null}
+                <div className="member-directory-contact">
+                  {listing.website ? (
+                    <a
+                      href={listing.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${listing.businessName} website`}
+                    >
+                      <Globe2 size={16} aria-hidden="true" /> Website
+                    </a>
+                  ) : null}
+                  {listing.email ? (
+                    <a
+                      href={`mailto:${listing.email}`}
+                      aria-label={`Email ${listing.businessName}`}
+                    >
+                      <Mail size={16} aria-hidden="true" /> Email
+                    </a>
+                  ) : null}
+                  {listing.phone ? (
+                    <a
+                      href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}
+                      aria-label={`Call ${listing.businessName}`}
+                    >
+                      <Phone size={16} aria-hidden="true" /> Call
+                    </a>
+                  ) : null}
+                  {listing.whatsapp ? (
+                    <a
+                      href={`https://wa.me/${listing.whatsapp.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Message ${listing.businessName} on WhatsApp`}
+                    >
+                      <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+                    </a>
+                  ) : null}
                 </div>
-                <div>
-                  <dt>
-                    <MapPin size={14} aria-hidden="true" /> Service area
-                  </dt>
-                  <dd>{listing.location}</dd>
-                </div>
-              </dl>
-              <div className="member-directory-contact">
-                {listing.website ? (
-                  <a
-                    href={listing.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${listing.businessName} website`}
-                  >
-                    <Globe2 size={16} aria-hidden="true" /> Website
-                  </a>
-                ) : null}
-                {listing.email ? (
-                  <a
-                    href={`mailto:${listing.email}`}
-                    aria-label={`Email ${listing.businessName}`}
-                  >
-                    <Mail size={16} aria-hidden="true" /> Email
-                  </a>
-                ) : null}
-                {listing.phone ? (
-                  <a
-                    href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}
-                    aria-label={`Call ${listing.businessName}`}
-                  >
-                    <Phone size={16} aria-hidden="true" /> Call
-                  </a>
-                ) : null}
-                {listing.whatsapp ? (
-                  <a
-                    href={`https://wa.me/${listing.whatsapp.replace(/\D/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Message ${listing.businessName} on WhatsApp`}
-                  >
-                    <MessageCircle size={16} aria-hidden="true" /> WhatsApp
-                  </a>
-                ) : null}
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       ) : null}
     </>

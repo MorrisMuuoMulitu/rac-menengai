@@ -134,6 +134,27 @@ describe("business review queue", () => {
     );
   });
 
+  it("confirms an approval and the owner/admin email notification", async () => {
+    api.load.mockResolvedValue({ listings: [listing], reviewer: true });
+    api.review.mockResolvedValue({
+      listing: { ...listing, status: "published" },
+      notifications: { attempted: 2, sent: 2, failed: 0 },
+    });
+    render(
+      <MemoryRouter>
+        <BusinessReviewPage />
+      </MemoryRouter>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Approve" }));
+
+    expect(
+      await screen.findByText(/Menengai Studio was approved and published/i),
+    ).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toMatch(
+      /Owner and admin notification emails sent/i,
+    );
+  });
+
   it("shows a visible error when the review queue cannot load", async () => {
     api.load.mockRejectedValue(new Error("offline"));
     render(
