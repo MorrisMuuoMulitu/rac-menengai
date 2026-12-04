@@ -62,7 +62,7 @@ const descriptions: Record<string, string> = {
   "/events":
     "Plan a visit to Menengai’s Thursday fellowship in Nakuru and explore the club’s community projects, event reports and photo galleries.",
   "/businesses":
-    "Discover businesses owned or run by members of the Rotaract Club of Menengai. Every listing is approved by a club admin.",
+    "Discover businesses owned by fellow Rotaractors, connect directly with the people behind them, and support enterprise within our club community.",
   "/membership/orientation":
     "The Rotaract Club of Menengai’s passcode-protected member orientation course: Rotaract foundations, service, leadership and club participation.",
   "/membership/academy":

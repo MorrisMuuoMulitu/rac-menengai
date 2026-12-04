@@ -268,12 +268,12 @@ export default function BusinessesPage() {
     <>
       <PageMeta
         title="Businesses"
-        description="Discover businesses owned or run by members of the Rotaract Club of Menengai."
+        description="Discover businesses owned by fellow Rotaractors, connect directly with their teams, and support enterprise within the club community."
       />
       <PageHero
         eyebrow="Business directory"
-        title="Work with people who serve beside us."
-        lead="Discover businesses owned or run by Menengai members. Every listing is submitted by the business owner and approved by a club admin before it appears here."
+        title="The marketplace for Rotaractors."
+        lead="Discover businesses owned by fellow Rotaractors, connect directly with the people behind them, and support enterprise within our club community."
       >
         <ButtonLink to="/businesses/manage" variant="primary">
           List your business <ArrowUpRight size={18} aria-hidden="true" />
