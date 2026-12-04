@@ -224,7 +224,7 @@ export function LeaderCard({
     <Reveal
       delay={delay}
       id={leader.slug}
-      className={`leader-card${leader.photo ? " leader-card--photo" : ""}${whatsappHref ? " leader-card--contact" : ""}`}
+      className={`leader-card${leader.photo ? " leader-card--photo" : ""}${whatsappHref ? " leader-card--contact" : ""}${leader.highlights?.length ? " leader-card--with-highlights" : ""}`}
       as="article"
     >
       {leader.photo ? (
@@ -237,7 +237,7 @@ export function LeaderCard({
                 ? "(max-width: 760px) 92vw, 420px"
                 : "(max-width: 640px) 88vw, (max-width: 1000px) 44vw, 340px"
             }
-            alt={`${leader.name} — ${roleLine}`}
+            alt={leader.photoAlt ?? `${leader.name} — ${roleLine}`}
             width={320}
             height={520}
             loading={featured ? "eager" : "lazy"}
@@ -252,6 +252,16 @@ export function LeaderCard({
       <span className="leader-role">{roleLine}</span>
       <h3>{leader.name}</h3>
       <p>{leader.bio}</p>
+      {leader.highlights?.length ? (
+        <div className="leader-highlights">
+          <h4>Roles &amp; achievements</h4>
+          <ul aria-label={`${leader.name}'s roles and achievements`}>
+            {leader.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {whatsappHref ? (
         <a
           className="btn btn-secondary btn-sm leader-whatsapp"

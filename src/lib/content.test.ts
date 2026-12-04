@@ -61,6 +61,24 @@ describe("public content boundaries", () => {
       ]),
     );
   });
+  it("publishes Joab Okello as an honorary member with his supplied profile", () => {
+    expect(LEADERS).toContainEqual(
+      expect.objectContaining({
+        name: "Joab Okello",
+        portfolio: "Honorary Member (Country Chair D9215)",
+        kind: "honorary",
+        slug: "joab-okello",
+        photo: "/images/leadership/joab-okello",
+        photoAlt: "Joab Okello - Honorary Member, Rotaract Club of Menengai",
+        highlights: [
+          "Founder & CEO, Inua Development SACCO",
+          "Co-Founder, Ubunifu Learning Hub & Sports Academy",
+          "Vice-Chairperson, KNCCI Nakuru Chapter",
+          "Pioneer Country Chair (Kenya), Rotary International District 9215",
+        ],
+      }),
+    );
+  });
   it("publishes the medical outreach as completed with its supplied measures", () => {
     const medicalCamp = PUBLIC_EVENTS.find(
       (event) => event.slug === "medical-camp-2026",

@@ -6,14 +6,14 @@ Rotary’s official Brand Center was consulted. Its base URL returned a redirect
 
 All original club assets remain in `assets/images/menengai/`. Unrelated Nairobi Central assets are retained as historical repository material and are not used in the redesigned site. New image files are compressed derivatives of existing assets; none are newly scraped or generated.
 
-| Asset | Actual content | Current use / limitation |
-|---|---|---|
-| banner.jpg | Group photograph | Hero and existing archive media. Exact activity/date and permission need officer confirmation; caption stays general. |
-| river-cleanup.jpg | Outdoor group at river/community activity | Existing Ndarugu record and homepage feature; exact photographer/date pending. |
-| cleanup-campaign.jpg | Participants collecting waste | Existing county clean-up story, explicitly described as archive media pending exact provenance. |
-| adopt-river.jpg | Announcement poster | Existing project page, correctly labelled as a poster; year conflict noted. |
-| welcome.jpg | New-year get-together poster | No longer passed off as a health project photograph. |
-| logo / profile files | Joined-hands photograph | Not used as an official club logo. Existing social-preview/favicons are historical graphics, not approved marks. |
+| Asset                | Actual content                            | Current use / limitation                                                                                              |
+| -------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| banner.jpg           | Group photograph                          | Hero and existing archive media. Exact activity/date and permission need officer confirmation; caption stays general. |
+| river-cleanup.jpg    | Outdoor group at river/community activity | Existing Ndarugu record and homepage feature; exact photographer/date pending.                                        |
+| cleanup-campaign.jpg | Participants collecting waste             | Existing county clean-up story, explicitly described as archive media pending exact provenance.                       |
+| adopt-river.jpg      | Announcement poster                       | Existing project page, correctly labelled as a poster; year conflict noted.                                           |
+| welcome.jpg          | New-year get-together poster              | No longer passed off as a health project photograph.                                                                  |
+| logo / profile files | Joined-hands photograph                   | Not used as an official club logo. Existing social-preview/favicons are historical graphics, not approved marks.      |
 
 ## Officer portraits (12 October 2026)
 
@@ -31,6 +31,13 @@ Earlier limitation, now lifted: no current officer photograph was available and 
 used as text avatars. Photo permission is still not assumed from public availability for any
 media the club did not supply.
 
+## Honorary member portrait (4 December 2026)
+
+Joab Okello’s club-supplied portrait (`joab.jpg`, 640x640) is preserved at
+`assets/images/leadership/joab-okello.jpg`. The published derivatives are
+`public/images/leadership/joab-okello-320.webp` and `-640.webp`. The portrait uses the existing
+4:5 leadership-card crop with his face retained in the upper-centre focal area.
+
 Fonts: Barlow Condensed and Manrope were fetched from Google Fonts and converted to Latin-subset WOFF2 for local delivery. Their upstream families use the SIL Open Font License. Source CDN locations are recorded in media-attributions/README.md.
 
 ## Club masterbrand received (12 October 2026)
@@ -38,13 +45,13 @@ Fonts: Barlow Condensed and Manrope were fetched from Google Fonts and converted
 The club supplied its official masterbrand lockup, which resolves the temporary text-identity
 note at the top of this file.
 
-| Item | Detail |
-|---|---|
-| Source file | `assets/images/branding/rac-menengai-masterbrand-source.jpeg` (supplied as `RAC-MNG-Logo.jpeg`, 1013x373, sha256 prefix `e30432a7f43dc8a0`) |
-| Content | Rotaract gear + "Rotaract Club of Menengai" + this Rotary year's theme, cranberry artwork on white |
-| Derivatives | `rotaract-emblem.png` 128² (gear cropped from the lockup, transparent), `apple-touch-icon.png` 180², `rotaract-menengai-lockup.png` + `.webp` 560 px (transparent), `social-card.png` 1200x630 |
-| Placement | Header: the full lockup. Footer: the club badge supplied alongside the logo. Favicon + apple-touch-icon: the gear emblem (a wide lockup is illegible at favicon size). `og:image` + `twitter:image`: the 1200x630 social card. |
-| Integrity | Proportions preserved; artwork not recoloured, redrawn or stretched; clear space retained (built into the emblem asset plus the flex gap) |
+| Item        | Detail                                                                                                                                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Source file | `assets/images/branding/rac-menengai-masterbrand-source.jpeg` (supplied as `RAC-MNG-Logo.jpeg`, 1013x373, sha256 prefix `e30432a7f43dc8a0`)                                                                                    |
+| Content     | Rotaract gear + "Rotaract Club of Menengai" + this Rotary year's theme, cranberry artwork on white                                                                                                                             |
+| Derivatives | `rotaract-emblem.png` 128² (gear cropped from the lockup, transparent), `apple-touch-icon.png` 180², `rotaract-menengai-lockup.png` + `.webp` 560 px (transparent), `social-card.png` 1200x630                                 |
+| Placement   | Header: the full lockup. Footer: the club badge supplied alongside the logo. Favicon + apple-touch-icon: the gear emblem (a wide lockup is illegible at favicon size). `og:image` + `twitter:image`: the 1200x630 social card. |
+| Integrity   | Proportions preserved; artwork not recoloured, redrawn or stretched; clear space retained (built into the emblem asset plus the flex gap)                                                                                      |
 
 The header uses the lockup rather than the bare emblem, at the club's instruction. Its theme
 line is small at header size but uncropped, so the official artwork stays intact.
@@ -54,6 +61,7 @@ background knocked out so it sits directly on the navy footer. It is **not** a R
 Rotaract mark, and the alt text is only the supplied name — see the outstanding items.
 
 Outstanding:
+
 - Request Rotary's official **reverse (white/knockout)** masterbrand from the Brand Center for
   dark backgrounds; the white plate is a workaround, not the preferred treatment.
 - The lockup carries the Rotary year theme, so **replace the file when the theme changes** in
@@ -72,28 +80,28 @@ Eight arrived as WhatsApp JPEGs and four as PDFs (`AITS LOGO.pdf`, `Lion Logo SV
 variant). Every logo had its flat white margin trimmed, was padded by roughly 3.5%, capped at
 900 px on the long edge and saved as WebP under `public/images/partners/`.
 
-| Asset | Source | Note |
-|---|---|---|
-| `aar-healthcare.webp` | WhatsApp JPEG | — |
-| `aits-sacco.webp` | PDF page 1 | ACK Imani Talent NWDT SACCO |
-| `jalaram-st-christopher-hospital.webp` | WhatsApp JPEG | — |
-| `kings-foundation.webp` | WhatsApp JPEG | Portrait artwork |
-| `lions-sightfirst-eye-hospital.webp` | PDF page 1 | Colour variant; black variant on page 2 is not used |
-| `madini-purified-water.webp` | PDF page 2 | White-background variant |
-| `nakuru-specialist-hospital.webp` | PDF | The Nakuru Specialist Hospital |
-| `optimum-healthcare.webp` | WhatsApp JPEG | — |
-| `rotary-club-of-nakuru.webp` | WhatsApp JPEG | Low-resolution source (322x159); cream banner background neutralised to white |
-| `rotaract-sunrise-kampala.webp` | WhatsApp JPEG | Supplied artwork is pink on black; retained as supplied |
-| `scann.webp` | WhatsApp JPEG | Low-resolution source (218x147); shown at strip size |
-| `valley-hospital.webp` | WhatsApp JPEG | Near-white background normalised to white |
+| Asset                                  | Source        | Note                                                                          |
+| -------------------------------------- | ------------- | ----------------------------------------------------------------------------- |
+| `aar-healthcare.webp`                  | WhatsApp JPEG | —                                                                             |
+| `aits-sacco.webp`                      | PDF page 1    | ACK Imani Talent NWDT SACCO                                                   |
+| `jalaram-st-christopher-hospital.webp` | WhatsApp JPEG | —                                                                             |
+| `kings-foundation.webp`                | WhatsApp JPEG | Portrait artwork                                                              |
+| `lions-sightfirst-eye-hospital.webp`   | PDF page 1    | Colour variant; black variant on page 2 is not used                           |
+| `madini-purified-water.webp`           | PDF page 2    | White-background variant                                                      |
+| `nakuru-specialist-hospital.webp`      | PDF           | The Nakuru Specialist Hospital                                                |
+| `optimum-healthcare.webp`              | WhatsApp JPEG | —                                                                             |
+| `rotary-club-of-nakuru.webp`           | WhatsApp JPEG | Low-resolution source (322x159); cream banner background neutralised to white |
+| `rotaract-sunrise-kampala.webp`        | WhatsApp JPEG | Supplied artwork is pink on black; retained as supplied                       |
+| `scann.webp`                           | WhatsApp JPEG | Low-resolution source (218x147); shown at strip size                          |
+| `valley-hospital.webp`                 | WhatsApp JPEG | Near-white background normalised to white                                     |
 
 Three additional logos arrived on 26 November 2026 with the partners' report:
 
-| Asset | Source | Note |
-|---|---|---|
-| `equity-afya.webp` | `equity_logo.pdf` | Rasterised at 300 dpi and margin-trimmed |
-| `supreme-pharmacy.webp` | `supreme logo.pdf` | Rasterised at 300 dpi and margin-trimmed |
-| `nairobi-womens-hospital.webp` | WhatsApp JPEG | Margin-trimmed; blue and pink artwork retained |
+| Asset                          | Source             | Note                                           |
+| ------------------------------ | ------------------ | ---------------------------------------------- |
+| `equity-afya.webp`             | `equity_logo.pdf`  | Rasterised at 300 dpi and margin-trimmed       |
+| `supreme-pharmacy.webp`        | `supreme logo.pdf` | Rasterised at 300 dpi and margin-trimmed       |
+| `nairobi-womens-hospital.webp` | WhatsApp JPEG      | Margin-trimmed; blue and pink artwork retained |
 
 Logos are reproduced as partner-owned artwork. They are not recoloured or redrawn. Both the home
 strip and the partnership wall show full colour. The Rotary Club of Nakuru's cream banner

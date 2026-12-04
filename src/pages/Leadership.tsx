@@ -18,6 +18,7 @@ export default function LeadershipPage() {
   const executive = board.filter((l) => l.group === "executive");
   const officers = board.filter((l) => l.group === "officers");
   const service = board.filter((l) => l.group === "service");
+  const honorary = LEADERS.filter((l) => l.kind === "honorary");
   const president = executive.find((l) => l.standing === "President");
   const rest = executive.filter((l) => l !== president);
 
@@ -32,8 +33,8 @@ export default function LeadershipPage() {
             <span className="eyebrow">2026–2027 Rotary year</span>
             <h2 className="sec-title">The board, in full</h2>
             <p className="section-lead">
-              Every portfolio below is held by a member you can meet at a
-              Thursday fellowship.
+              Meet the elected board and service directors, alongside honorary
+              members who strengthen the club’s work.
             </p>
           </div>
 
@@ -108,6 +109,17 @@ export default function LeadershipPage() {
             photographs. Eric Shamwama currently uses initials because no
             matching photograph was included in the supplied files.
           </p>
+
+          {honorary.length ? (
+            <>
+              <h3 className="board-subhead">Honorary members</h3>
+              <div className="leaders-grid honorary-grid">
+                {honorary.map((l, i) => (
+                  <LeaderCard key={l.slug} leader={l} delay={i * 80} />
+                ))}
+              </div>
+            </>
+          ) : null}
         </div>
       </section>
 

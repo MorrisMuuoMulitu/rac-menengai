@@ -105,6 +105,10 @@ export interface Leader {
   /** Direct WhatsApp number for member-facing roles. */
   whatsapp?: string;
   bio: string;
+  /** Optional profile achievements shown as a concise list beneath the bio. */
+  highlights?: string[];
+  /** Optional exact alt text when the supplied portrait needs a specific credit. */
+  photoAlt?: string;
   /** Anchor id and photo stem, e.g. "issa-telot". */
   slug: string;
   initials: string;
@@ -115,7 +119,7 @@ export interface Leader {
    */
   photo?: string;
   group?: "executive" | "officers" | "service";
-  kind: "board" | "past";
+  kind: "board" | "past" | "honorary";
   confirm?: boolean; // awaiting officer confirmation (see CONTENT_AUDIT.md)
 }
 
@@ -1118,6 +1122,22 @@ export const LEADERS: Leader[] = [
     kind: "board",
     bio: "A dedicated Rotaract leader currently serving as Assistant District Rotaract Representative for the Nakuru Region. John first joined the Rotaract Club of Menengai, where he served as both President and Service Project Director and elevated the club’s public profile through impactful projects, member engagement and visibility in the community. He is passionate about bridging generations, fostering youth leadership, and making sure every member feels empowered to serve and make a difference.",
   },
+  {
+    name: "Joab Okello",
+    portfolio: "Honorary Member (Country Chair D9215)",
+    slug: "joab-okello",
+    initials: "JO",
+    photo: "/images/leadership/joab-okello",
+    photoAlt: "Joab Okello - Honorary Member, Rotaract Club of Menengai",
+    kind: "honorary",
+    bio: "A social entrepreneur, community leader and Rotarian passionate about economic empowerment, youth development and sustainable community impact. A Rotarian since 2017, he has held several leadership roles championing impactful community service initiatives.",
+    highlights: [
+      "Founder & CEO, Inua Development SACCO",
+      "Co-Founder, Ubunifu Learning Hub & Sports Academy",
+      "Vice-Chairperson, KNCCI Nakuru Chapter",
+      "Pioneer Country Chair (Kenya), Rotary International District 9215",
+    ],
+  },
 ];
 
 /**
@@ -1485,9 +1505,9 @@ export const PAGE_INTROS: Record<string, PageIntro> = {
   leadership: {
     eyebrow: "The people",
     title: "Leadership that leads with heart",
-    lead: "Current leadership and the presidents who built the club.",
+    lead: "Current leadership, honorary members and the presidents who built the club.",
     description:
-      "Meet the Rotaract Club of Menengai leadership — current officers and the past presidents who built the club in Nakuru, Kenya.",
+      "Meet the Rotaract Club of Menengai leadership: current officers, honorary members and the past presidents who built the club in Nakuru, Kenya.",
   },
   news: {
     eyebrow: "Stay connected",

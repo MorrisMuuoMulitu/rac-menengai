@@ -1007,6 +1007,46 @@ body.nav-open .mobile-nav {
   color: var(--muted);
   line-height: 1.7;
 }
+.leader-card--with-highlights > p {
+  margin-bottom: 0.95rem;
+}
+.leader-highlights {
+  margin: 0 1.5rem 1.8rem;
+  text-align: left;
+}
+.leader-highlights h4 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-600);
+}
+.leader-highlights ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.leader-highlights li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--ink-700);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.leader-highlights li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pink-600);
+  content: "";
+}
 
 /* ---------- Leadership board ---------- */
 .board-index {
@@ -1194,6 +1234,10 @@ body.nav-open .mobile-nav {
 
 .leaders-grid--two {
   grid-template-columns: repeat(2, 1fr);
+}
+.honorary-grid {
+  grid-template-columns: minmax(0, 460px);
+  justify-content: center;
 }
 
 /* Leaders leave the grid gracefully as the viewport narrows */

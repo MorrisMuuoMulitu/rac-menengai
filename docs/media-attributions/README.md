@@ -11,6 +11,11 @@ Officer portraits: `public/images/leadership/*.webp` are cropped from the twelve
 cards the club supplied on 12 October 2026 (see BRANDING_VERIFICATION.md). They are the club’s
 own photographs of its officers; no external imagery was downloaded for them.
 
+Honorary member portrait: Joab Okello’s supplied `joab.jpg` (640x640) was received on
+4 December 2026. The source is preserved at `assets/images/leadership/joab-okello.jpg`; responsive
+320 px and 640 px WebP renditions are published in `public/images/leadership/`. The same 4:5 card
+crop and focal-point treatment used for the officer portraits is applied at render time.
+
 Installation photographs: `public/images/events/installation-2026/` holds twelve photographs from
 the club's Presidential Installation (6–7 June 2026), supplied by the club on 12 October 2026.
 Each is published at 1280px (`NN.webp`) plus a 560px thumbnail (`NN-560.webp`) — 24 files,
