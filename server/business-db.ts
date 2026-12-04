@@ -1,6 +1,7 @@
 import { Pool } from "pg";
 import { attachDatabasePool } from "@vercel/functions";
 import {
+  normaliseKenyanPhone,
   normaliseBusinessInput,
   type AdminBusinessListing,
   type BusinessCategory,
@@ -136,8 +137,12 @@ function baseListing(row: Record<string, unknown>): BusinessListing {
     location: text(row.location),
     website: nullableText(row.website),
     email: nullableText(row.email),
-    phone: nullableText(row.phone),
-    whatsapp: nullableText(row.whatsapp),
+    phone: nullableText(row.phone)
+      ? normaliseKenyanPhone(text(row.phone))
+      : null,
+    whatsapp: nullableText(row.whatsapp)
+      ? normaliseKenyanPhone(text(row.whatsapp))
+      : null,
     media: storedMedia(row.media),
     publishedAt: asIso(row.published_at),
     status: text(row.status) as BusinessStatus,

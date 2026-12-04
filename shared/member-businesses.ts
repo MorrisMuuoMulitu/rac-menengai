@@ -136,6 +136,15 @@ export function validBusinessMediaPath(
   );
 }
 
+export function normaliseKenyanPhone(value: string): string {
+  let digits = value.replace(/\D/g, "");
+  if (digits.startsWith("00254")) digits = digits.slice(2);
+  if (digits.length === 10 && digits.startsWith("0"))
+    return `254${digits.slice(1)}`;
+  if (digits.length === 9) return `254${digits}`;
+  return digits;
+}
+
 export function normaliseBusinessInput(
   input: BusinessListingInput,
 ): BusinessListingInput {
@@ -148,8 +157,8 @@ export function normaliseBusinessInput(
     location: input.location.trim(),
     website: input.website.trim(),
     email: input.email.trim().toLowerCase(),
-    phone: input.phone.trim(),
-    whatsapp: input.whatsapp.replace(/[^\d]/g, ""),
+    phone: normaliseKenyanPhone(input.phone),
+    whatsapp: normaliseKenyanPhone(input.whatsapp),
     contactConsent: input.contactConsent === true,
     media: (input.media ?? [])
       .slice(0, BUSINESS_LISTING_LIMITS.mediaItems)

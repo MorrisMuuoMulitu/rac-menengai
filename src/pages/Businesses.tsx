@@ -215,7 +215,7 @@ export function BusinessesView({
                     ) : null}
                     {listing.phone ? (
                       <a
-                        href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}
+                        href={`tel:+${listing.phone.replace(/\D/g, "")}`}
                         aria-label={`Call ${listing.businessName}`}
                       >
                         <Phone size={16} aria-hidden="true" /> Call

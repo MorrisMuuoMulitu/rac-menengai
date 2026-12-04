@@ -87,6 +87,19 @@ describe("business row mapping", () => {
       updatedAt: "2026-12-03T10:00:00.000Z",
     });
   });
+
+  it("adds the Kenyan country code to legacy local phone numbers", () => {
+    expect(
+      toBusinessListing({
+        ...row,
+        phone: "0705 329 860",
+        whatsapp: "0718 220 049",
+      }),
+    ).toMatchObject({
+      phone: "254705329860",
+      whatsapp: "254718220049",
+    });
+  });
 });
 
 describe("business repository SQL", () => {

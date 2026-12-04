@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   BUSINESS_CATEGORIES,
   BUSINESS_LISTING_LIMITS,
+  normaliseKenyanPhone,
   validBusinessMediaPath,
   validBusinessMediaUrl,
   normaliseBusinessInput,
@@ -209,5 +210,12 @@ describe("business listing normalisation", () => {
       email: "hello@example.com",
       whatsapp: "254705329860",
     });
+  });
+
+  it("normalises Kenyan phone numbers to the 254 country code", () => {
+    expect(normaliseKenyanPhone("0705 329 860")).toBe("254705329860");
+    expect(normaliseKenyanPhone("705329860")).toBe("254705329860");
+    expect(normaliseKenyanPhone("00254 705 329 860")).toBe("254705329860");
+    expect(normaliseKenyanPhone("+254 705 329 860")).toBe("254705329860");
   });
 });
